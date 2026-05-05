@@ -1,0 +1,59 @@
+/* ── Global ─────────────────────────── */
+body {
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ── Hero Section ───────────────────── */
+.hero-section {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  color: white;   /* ✅ ADD THIS */
+}
+
+/* ── Step Cards ─────────────────────── */
+.step-card {
+  background: rgba(255,255,255,0.05);
+  transition: transform 0.2s ease;
+}
+.step-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,0.08);
+}
+
+/* ── Drop Zone ──────────────────────── */
+.drop-zone {
+  border: 2px dashed rgba(255,255,255,0.2) !important;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.drop-zone.drag-over {
+  border-color: #dc3545 !important;
+  background: rgba(220, 53, 69, 0.1);
+}
+.drop-zone:hover {
+  border-color: rgba(220, 53, 69, 0.5) !important;
+}
+
+/* ── Result Cards ───────────────────── */
+.result-fake {
+  background: linear-gradient(135deg, #2d0000, #5c0000);
+  border: 1px solid #dc3545;
+}
+.result-real {
+  background: linear-gradient(135deg, #002d00, #005c00);
+  border: 1px solid #28a745;
+}
+
+/* ── Confidence Meter ───────────────── */
+.confidence-bar {
+  height: 12px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.1);
+}
+
+/* ── Table ──────────────────────────── */
+.table-dark {
+  --bs-table-bg: rgba(255,255,255,0.03);
+}

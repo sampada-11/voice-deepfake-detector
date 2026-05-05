@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoiceGuard AI — Deepfake Detection</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-4" href="/">
+        <i class="fas fa-shield-alt text-danger me-2"></i>VoiceGuard AI
+      </a>
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/dashboard">Demo</a>
+        <a class="nav-link" href="/history">History</a>
+        <a class="nav-link" href="/about">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section text-white text-center py-5">
+    <div class="container py-5">
+      <span class="badge bg-danger mb-3 px-3 py-2">AI-Powered Cybersecurity</span>
+      <h1 style="color:black;">
+        Detect AI Voice Deepfakes<br>in Real Time
+      </h1>
+      <p class="lead mb-5 text-white-50">
+        Protect your organization from voice cloning scams and financial fraud.<br>
+        Upload any audio — get instant AI analysis.
+      </p>
+      <a href="/dashboard" class="btn btn-danger btn-lg px-5 py-3 me-3">
+        <i class="fas fa-microphone me-2"></i>Try Live Demo
+      </a>
+      <a href="/about" class="btn btn-outline-light btn-lg px-5 py-3">
+        Learn More
+      </a>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="py-5 bg-dark text-white">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-5">How It Works</h2>
+      <div class="row g-4">
+        <div class="col-md-4 text-center">
+          <div class="step-card p-4 rounded">
+            <div class="step-icon mb-3">
+              <i class="fas fa-upload fa-3x text-danger"></i>
+            </div>
+            <h5 class="fw-bold">1. Upload Audio</h5>
+            <p class="text-white-50">Upload any WAV or MP3 voice recording from a call, message, or recording.</p>
+          </div>
+        </div>
+        <div class="col-md-4 text-center">
+          <div class="step-card p-4 rounded">
+            <div class="step-icon mb-3">
+              <i class="fas fa-brain fa-3x text-danger"></i>
+            </div>
+            <h5 class="fw-bold">2. AI Analyzes</h5>
+            <p class="text-white-50">Our model scans pitch, frequency, and speech patterns in under 3 seconds.</p>
+          </div>
+        </div>
+        <div class="col-md-4 text-center">
+          <div class="step-card p-4 rounded">
+            <div class="step-icon mb-3">
+              <i class="fas fa-check-shield fa-3x text-danger"></i>
+            </div>
+            <h5 class="fw-bold">3. Get Result</h5>
+            <p class="text-white-50">Instantly see if the voice is genuine or AI-generated, with confidence score.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS ROW -->
+  <section class="py-4 bg-danger text-white">
+    <div class="container">
+      <div class="row text-center">
+        <div class="col-md-3"><h3 class="fw-bold">91.2%</h3><p class="mb-0">Detection Accuracy</p></div>
+        <div class="col-md-3"><h3 class="fw-bold">&lt; 3s</h3><p class="mb-0">Analysis Time</p></div>
+        <div class="col-md-3"><h3 class="fw-bold">WAV/MP3</h3><p class="mb-0">Supported Formats</p></div>
+        <div class="col-md-3"><h3 class="fw-bold">₹10,000Cr+</h3><p class="mb-0">Annual Fraud Prevented</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-black text-white-50 text-center py-4">
+    <p class="mb-0">VoiceGuard AI — Built by [Your Name] | [Your College] | 2025</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

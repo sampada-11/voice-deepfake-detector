@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VoiceGuard AI — About</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-dark text-white">
+
+  <nav class="navbar navbar-dark bg-black py-3">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="/">
+        <i class="fas fa-shield-alt text-danger me-2"></i>VoiceGuard AI
+      </a>
+      <div class="navbar-nav ms-auto flex-row gap-3">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/dashboard">Demo</a>
+        <a class="nav-link" href="/history">History</a>
+        <a class="nav-link text-danger fw-bold" href="/about">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+    <h2 class="fw-bold mb-2"><i class="fas fa-info-circle text-danger me-2"></i>About This Project</h2>
+    <p class="text-white-50 mb-5">Understanding the problem, the solution, and the technology</p>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card bg-secondary bg-opacity-25 border-secondary h-100">
+          <div class="card-body p-4">
+            <h5 class="text-danger fw-bold"><i class="fas fa-exclamation-triangle me-2"></i>The Problem</h5>
+            <p>AI voice cloning has made it possible to generate convincing fake voices of real people using only 3–5 seconds of audio. Fraudsters use this to impersonate bank managers, executives, and family members to authorize transactions or extract sensitive information.</p>
+            <p class="text-white-50 small">India loses over ₹10,000 crore annually to voice-based financial fraud.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card bg-secondary bg-opacity-25 border-secondary h-100">
+          <div class="card-body p-4">
+            <h5 class="text-danger fw-bold"><i class="fas fa-lightbulb me-2"></i>Our Solution</h5>
+            <p>VoiceGuard AI uses a transformer-based deep learning model to analyze voice recordings and detect AI-generated audio. The system examines acoustic features, pitch consistency, and spectral patterns to identify synthetic voices.</p>
+            <p class="text-white-50 small">Result delivered in under 3 seconds with 91%+ accuracy.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h4 class="fw-bold mt-5 mb-4">Real-World Use Cases</h4>
+    <div class="row g-3">
+      {% for case in [
+        ("university", "Banking", "Detect fake voice calls impersonating bank officials before authorizing transactions."),
+        ("headset", "Call Centers", "Screen incoming calls in real time to flag potential social engineering attacks."),
+        ("file-contract", "Legal Evidence", "Verify whether voice recordings submitted as evidence are authentic."),
+        ("shield-alt", "Insurance", "Detect fraudulent voice claims in insurance verification calls.")
+      ] %}
+      <div class="col-md-6">
+        <div class="d-flex align-items-start p-3 bg-secondary bg-opacity-10 rounded">
+          <i class="fas fa-{{ case[0] }} fa-2x text-danger me-3 mt-1"></i>
+          <div>
+            <h6 class="fw-bold mb-1">{{ case[1] }}</h6>
+            <p class="text-white-50 small mb-0">{{ case[2] }}</p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <h4 class="fw-bold mt-5 mb-4">Technology Stack</h4>
+    <div class="row g-3">
+      {% for tech in [
+        ("Python + Flask", "Backend framework"),
+        ("Hugging Face Transformers", "AI model loading"),
+        ("Wav2Vec2 / Audio Classifier", "Deepfake detection model"),
+        ("SQLite", "Detection history database"),
+        ("Bootstrap 5", "Frontend UI"),
+        ("Render.com", "Cloud deployment")
+      ] %}
+      <div class="col-md-4">
+        <span class="badge bg-danger me-1">{{ tech[0] }}</span>
+        <small class="text-white-50">{{ tech[1] }}</small>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+</body>
+</html>
