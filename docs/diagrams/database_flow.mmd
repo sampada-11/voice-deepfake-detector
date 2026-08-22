@@ -1,0 +1,8 @@
+graph LR
+    A[Prediction] --> B[(detections.db)]
+    B --> C[Timestamp]
+    B --> D[Filename]
+    B --> E[Result]
+    B --> F[Confidence]
+    B --> G[History Page]
+    classDef default fill:#eceff1,stroke:#263238,stroke-width:2px;

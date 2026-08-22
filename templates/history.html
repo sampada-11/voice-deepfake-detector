@@ -2,79 +2,156 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>VoiceGuard AI — Detection History</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History - VoiceGuard AI</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body class="bg-dark text-white">
+<body>
 
-  <nav class="navbar navbar-dark bg-black py-3">
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark py-3">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="/">
-        <i class="fas fa-shield-alt text-danger me-2"></i>VoiceGuard AI
+      <a class="navbar-brand fs-4" href="/">
+        <i class="fas fa-shield-waveform me-2"></i>VoiceGuard AI
       </a>
-      <div class="navbar-nav ms-auto flex-row gap-3">
-        <a class="nav-link" href="/">Home</a>
-        <a class="nav-link" href="/dashboard">Demo</a>
-        <a class="nav-link text-danger fw-bold" href="/history">History</a>
-        <a class="nav-link" href="/about">About</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link" href="/about">About</a>
+          <a class="nav-link" href="/dashboard">Live Demo</a>
+          <a class="nav-link active" href="/history">History</a>
+        </div>
       </div>
     </div>
   </nav>
 
-  <div class="container py-5">
-    <h2 class="fw-bold mb-2">
-      <i class="fas fa-history text-danger me-2"></i>Detection History
-    </h2>
-    <p class="text-white-50 mb-4">All past voice analysis results stored in the database</p>
+  <!-- CALCULATE STATS USING JINJA -->
+  {% set total_analyses = logs|length %}
+  {% set genuine_count = logs | selectattr('2', 'equalto', 'real') | list | length %}
+  {% set synthetic_count = logs | selectattr('2', 'equalto', 'fake') | list | length %}
+  {% set total_confidence = logs | sum(attribute='3') %}
+  {% set avg_confidence = (total_confidence / total_analyses) | round(2) if total_analyses > 0 else 0 %}
 
-    {% if logs %}
-    <div class="table-responsive">
-      <table class="table table-dark table-striped table-hover">
-        <thead class="table-danger">
-          <tr>
-            <th>#</th>
-            <th>Filename</th>
-            <th>Result</th>
-            <th>Confidence</th>
-            <th>Timestamp</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for log in logs %}
-          <tr>
-            <td>{{ log[0] }}</td>
-            <td><i class="fas fa-file-audio me-1 text-danger"></i>{{ log[1] }}</td>
-            <td>
-              {% if log and log|length > 2 and log[2] == 'fake' %}
-                <span class="badge bg-danger">⚠ DEEPFAKE</span>
-              {% else %}
-                <span class="badge bg-success">✓ GENUINE</span>
-              {% endif %}
-            </td>
-            <td>
-              <div class="progress" style="height:20px;width:120px;">
-                <div class="progress-bar 
-                  {% if log[2] == 'fake' %}bg-danger{% else %}bg-success{% endif %}"
-                  style="width:{{ log[3] if log and log|length > 3 else 0 }}%">
-                  {{ log[3] if log and log|length > 3 else 0 }}%
-                </div>
-              </div>
-            </td>
-            <td class="text-white-50 small">{{ log[4] }}</td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
+  <!-- MAIN HEADER -->
+  <section class="py-5" style="background: radial-gradient(circle at top, rgba(59, 130, 246, 0.05), transparent 70%);">
+    <div class="container py-2 text-center">
+      <h1 class="display-6 fw-bold text-white mb-3">Detection History</h1>
+      <p class="lead text-muted mx-auto" style="max-width: 600px;">Review previously analyzed voice recordings.</p>
     </div>
-    {% else %}
-    <div class="text-center py-5">
-      <i class="fas fa-inbox fa-4x text-secondary mb-3"></i>
-      <h5 class="text-white-50">No analyses yet. Try the demo first.</h5>
-      <a href="/dashboard" class="btn btn-danger mt-3">Go to Demo</a>
+  </section>
+
+  <!-- SUMMARY CARDS -->
+  <div class="container mb-5">
+    <div class="row g-4">
+      <div class="col-md-3 col-6">
+        <div class="vg-card text-center h-100">
+          <i class="fas fa-database text-primary fs-4 mb-2"></i>
+          <h3 class="text-white mb-1">{{ total_analyses }}</h3>
+          <small class="text-muted fw-semibold">Total Analyses</small>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="vg-card text-center h-100">
+          <i class="fas fa-check-circle text-success fs-4 mb-2"></i>
+          <h3 class="text-white mb-1">{{ genuine_count }}</h3>
+          <small class="text-muted fw-semibold">Genuine Voices</small>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="vg-card text-center h-100">
+          <i class="fas fa-exclamation-triangle text-danger fs-4 mb-2"></i>
+          <h3 class="text-white mb-1">{{ synthetic_count }}</h3>
+          <small class="text-muted fw-semibold">Detected Deepfakes</small>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="vg-card text-center h-100">
+          <i class="fas fa-chart-line text-info fs-4 mb-2"></i>
+          <h3 class="text-white mb-1">{{ avg_confidence }}%</h3>
+          <small class="text-muted fw-semibold">Avg. Confidence</small>
+        </div>
+      </div>
     </div>
-    {% endif %}
   </div>
 
+  <!-- TABLE SECTION -->
+  <div class="container mb-5 pb-5">
+    <div class="vg-card p-0 overflow-hidden">
+      <div class="table-responsive">
+        <table class="table table-dark mb-0">
+          <thead>
+            <tr>
+              <th scope="col" class="ps-4" style="width: 5%;">#</th>
+              <th scope="col" style="width: 30%;">Audio File</th>
+              <th scope="col" style="width: 15%;">Result</th>
+              <th scope="col" style="width: 25%;">Confidence</th>
+              <th scope="col" style="width: 25%;">Timestamp</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for log in logs %}
+            <tr>
+              <td class="ps-4 text-muted">{{ log[0] }}</td>
+              <td>
+                <div class="d-flex align-items-center">
+                  <i class="fas fa-file-audio text-primary opacity-75 me-2"></i>
+                  <span class="text-white fw-medium">{{ log[1] }}</span>
+                </div>
+              </td>
+              <td>
+                {% if log[2] == 'real' %}
+                  <span class="badge-real rounded-pill"><i class="fas fa-check me-1"></i>REAL</span>
+                {% else %}
+                  <span class="badge-fake rounded-pill"><i class="fas fa-times me-1"></i>FAKE</span>
+                {% endif %}
+              </td>
+              <td>
+                <div class="d-flex align-items-center">
+                  <span class="text-white fw-bold me-2" style="width: 60px;">{{ log[3] }}%</span>
+                  <div class="confidence-bar w-100" style="max-width: 120px;">
+                    <div class="{% if log[2] == 'real' %}confidence-fill-real{% else %}confidence-fill-fake{% endif %}" style="width: {{ log[3] }}%; height: 100%;"></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="text-muted small"><i class="far fa-clock me-1"></i>{{ log[4] }}</span>
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="5" class="text-center py-5">
+                <i class="fas fa-inbox fs-2 text-muted mb-3 d-block"></i>
+                <h5 class="text-white">No analyses yet</h5>
+                <p class="text-muted mb-0">Go to the Live Demo to analyze your first audio file.</p>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer text-center mt-5">
+    <div class="container">
+      <h5 class="text-white fw-bold mb-2">VoiceGuard AI</h5>
+      <p class="text-muted small mb-4">Voice Deepfake Detection using Classical Machine Learning</p>
+      <div class="d-flex justify-content-center gap-3 mb-4">
+        <span class="badge bg-secondary bg-opacity-25 text-light fw-normal px-3 py-2 border border-secondary border-opacity-50">Python</span>
+        <span class="badge bg-secondary bg-opacity-25 text-light fw-normal px-3 py-2 border border-secondary border-opacity-50">Flask</span>
+        <span class="badge bg-secondary bg-opacity-25 text-light fw-normal px-3 py-2 border border-secondary border-opacity-50">Scikit-learn</span>
+        <span class="badge bg-secondary bg-opacity-25 text-light fw-normal px-3 py-2 border border-secondary border-opacity-50">Librosa</span>
+      </div>
+      <p class="text-muted small mb-0 opacity-50">Academic project</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

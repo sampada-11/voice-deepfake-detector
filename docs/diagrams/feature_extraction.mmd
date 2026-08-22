@@ -1,0 +1,16 @@
+graph TD
+    A[Audio waveform] --> B[Duration validation]
+    B --> C[MFCC]
+    B --> D[Spectral Centroid]
+    B --> E[Spectral Bandwidth]
+    B --> F[Spectral Rolloff]
+    B --> G[Zero Crossing Rate]
+    B --> H[RMS Energy]
+    C --> I[Mean/Std Aggregation]
+    D --> I
+    E --> I
+    F --> I
+    G --> I
+    H --> I
+    I --> J[36-dimensional feature vector]
+    classDef default fill:#fff3e0,stroke:#e65100,stroke-width:2px;

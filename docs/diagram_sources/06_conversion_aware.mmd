@@ -1,0 +1,8 @@
+﻿graph TD
+    A[features.csv] --> B[Group FAKE by source_stem]
+    B --> C[Split stems 80/20 = 42 train / 11 held-out]
+    C --> D[Training Set: 42 conversion pairs + 80% REAL]
+    C --> E[Test Set: 11 held-out pairs + 20% REAL]
+    D --> F[Train Models LR SVM RF]
+    F --> G[Evaluate on Unseen Conversion Types]
+    G --> H[SVM: Acc=96.59% F1=96.65% AUC=99.31%]

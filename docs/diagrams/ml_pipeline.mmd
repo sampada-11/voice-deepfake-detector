@@ -1,0 +1,14 @@
+graph TD
+    A[DeepVoice Dataset] --> B[Dataset Inspection]
+    B --> C[Balanced Dataset]
+    C --> D[Audio Decoding]
+    D --> E[Feature Extraction]
+    E --> F[36 Features]
+    F --> G[EDA]
+    G --> H[Train/Test Evaluation]
+    H --> I[StandardScaler]
+    I --> J[Model Training]
+    J --> K[Evaluation]
+    K --> L[Final SVM]
+    L --> M[detector.pkl]
+    classDef default fill:#e1f5fe,stroke:#01579b,stroke-width:2px;

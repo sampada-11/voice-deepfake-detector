@@ -1,0 +1,13 @@
+graph TD
+    A[Browser / User Interface] --> B[Flask Web Application\napp.py]
+    B --> C[Audio Upload & File Validation\nWAV / MP3 / OGG / FLAC]
+    C --> D{Duration >= 0.5s?}
+    D -- No --> E[Return 400/500 Error]
+    D -- Yes --> F[extract_features\nlibrosa + soundfile]
+    F --> G[36-Dimensional Feature Vector\nMFCCs + Spectral + ZCR + RMS]
+    G --> H[pd.DataFrame with feature_names\nfrom model_metadata.json]
+    H --> I[StandardScaler -> SVM RBF\ndetector.pkl 93.7 KB]
+    I --> J[Prediction: REAL or FAKE\n+ Confidence Score predict_proba]
+    J --> K[SQLite Logging\ndetections.db]
+    K --> L[os.remove temp file]
+    L --> M[JSON Response to Frontend]

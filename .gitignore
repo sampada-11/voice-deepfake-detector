@@ -1,7 +1,43 @@
+# ── Python ───────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# ── Virtual environments ──────────────────────────────────────────
 venv/
+.venv/
+env/
+.env/
+
+# ── Environment variables ─────────────────────────────────────────
+.env
+.env.*
+
+# ── Flask runtime artefacts ───────────────────────────────────────
 uploads/
 detections.db
-__pycache__/
-*.pyc
-*.pyo
-.env
+
+# ── ML model artefacts (serialised — must be generated locally) ───
+models/*.pkl
+!models/detector.pkl
+models/*.joblib
+models/*.model
+
+# ── Dataset (never commit raw audio or feature CSVs) ─────────────
+data/real/
+data/fake/
+data/*.csv
+data/*.npy
+data/*.npz
+
+# ── Jupyter Notebooks ─────────────────────────────────────────────
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# ── IDE / OS artefacts ────────────────────────────────────────────
+.idea/
+.vscode/
+*.DS_Store
+Thumbs.db

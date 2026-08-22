@@ -1,11 +1,18 @@
 
 from flask import Flask, request, render_template, jsonify, redirect, url_for
-from transformers import pipeline
 from werkzeug.utils import secure_filename
 import sqlite3
 import os
 import time
 from datetime import datetime
+import joblib
+import numpy as np
+import pandas as pd
+import pathlib
+import json
+import soundfile as sf
+
+from ml.data_processing.feature_extraction import extract_features
 
 # ── App Configuration
 app = Flask(__name__)
@@ -14,13 +21,25 @@ app.config['MAX_CONTENT_LENGTH'] = 10 * 1024 * 1024  # 10MB max file size
 
 ALLOWED_EXTENSIONS = {'wav', 'mp3', 'ogg', 'flac'}
 
-# ── Load AI Model (runs once when app starts)
-print("Loading AI model... please wait...")
-classifier = pipeline(
-    "audio-classification",
-    model="mo-thecreator/deepfake-audio-detection"
-)
-print("✅ Model loaded successfully!")
+# ── Load Classical ML Model (runs once when app starts)
+print("Loading Classical ML model... please wait...")
+models_dir = pathlib.Path(__file__).resolve().parent / "models"
+model_path = models_dir / "detector.pkl"
+metadata_path = models_dir / "model_metadata.json"
+
+if not model_path.exists():
+    raise FileNotFoundError(f"Final model not found at {model_path}. Train the model first.")
+
+if not metadata_path.exists():
+    raise FileNotFoundError(f"Metadata not found at {metadata_path}. Needed for feature names.")
+
+classifier = joblib.load(model_path)
+
+with open(metadata_path, 'r') as f:
+    metadata = json.load(f)
+feature_names = metadata['feature_order']
+
+print("Classical ML detector loaded successfully!")
 
 # ── Database Setup 
 def init_db():
@@ -115,13 +134,36 @@ def analyze():
 
     try:
         # ── Run AI Detection 
-        start_time = time.time()
-        result = classifier(filepath)
-        end_time = time.time()
-
-        label      = result[0]['label']       # 'fake' or 'real'
-        confidence = round(result[0]['score'] * 100, 2)
-        duration   = round(end_time - start_time, 2)
+        
+        # Calculate actual audio duration instead of inference time
+        audio_info = sf.info(filepath)
+        duration = round(audio_info.duration, 2)
+        
+        # 1. Extract 36 acoustic features
+        features = extract_features(filepath)
+        
+        # 2. Validation
+        if features.shape[0] != 36:
+            raise ValueError(f"Expected exactly 36 features, got {features.shape[0]}.")
+            
+        if np.isnan(features).any() or np.isinf(features).any():
+            raise ValueError("Extracted features contain NaN or infinite values.")
+        
+        # 3. Prediction
+        # Convert to DataFrame with exact feature names to satisfy sklearn
+        features_df = pd.DataFrame([features], columns=feature_names)
+        
+        prediction = classifier.predict(features_df)[0]
+        probabilities = classifier.predict_proba(features_df)[0]
+        
+        # Map prediction back to 'real' or 'fake'
+        # Training used 0 for REAL and 1 for FAKE
+        classes = classifier.classes_
+        pred_idx = list(classes).index(prediction)
+        prob = probabilities[pred_idx]
+        
+        label = "fake" if prediction == 1 else "real"
+        confidence = round(prob * 100, 2)
 
         # ── Save to Database 
         save_result(filename, label, confidence)
@@ -139,7 +181,10 @@ def analyze():
     except Exception as e:
         # If something goes wrong, clean up and return error
         if os.path.exists(filepath):
-            os.remove(filepath)
+            try:
+                os.remove(filepath)
+            except:
+                pass
         return jsonify({'error': str(e)}), 500
 
 

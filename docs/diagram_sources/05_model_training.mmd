@@ -1,0 +1,10 @@
+﻿graph TD
+    A[features.csv 1256x36] --> B[Stratified 80/20 Split random_state=42]
+    B --> C[LR Pipeline StandardScaler + LR]
+    B --> D[SVM Pipeline StandardScaler + SVC RBF]
+    B --> E[RF RandomForestClassifier n_estimators=200]
+    C --> F[Evaluation Metrics]
+    D --> F
+    E --> F
+    F --> G[SVM Selected Best F1=98.39% AUC=99.27%]
+    G --> H[joblib.dump detector.pkl]

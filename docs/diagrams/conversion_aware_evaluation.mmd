@@ -1,0 +1,9 @@
+graph LR
+    A[56 Conversion Pairs] --> B[42 Training Pairs]
+    A --> C[11 Held-out Pairs]
+    B -.->|Zero Overlap| C
+    B --> D[Model Training]
+    C --> E[Evaluation]
+    D --> E
+    E --> F[Generalization Assessment]
+    classDef default fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px;

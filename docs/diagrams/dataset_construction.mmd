@@ -1,0 +1,5 @@
+graph LR
+    A[5,053 Samples] -->|Filter| B(628 REAL + 4,425 FAKE)
+    B -->|Balanced Selection| C(628 REAL + 628 FAKE)
+    C --> D[1,256 Modeling Samples]
+    classDef default fill:#f3e5f5,stroke:#4a148c,stroke-width:2px;

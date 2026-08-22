@@ -1,0 +1,6 @@
+graph LR
+    A[36 Features] --> B[Pandas DataFrame]
+    B --> C[StandardScaler]
+    C --> D[SVM RBF]
+    D -->|predict / predict_proba| E[REAL/FAKE + Confidence]
+    classDef default fill:#fffde7,stroke:#f57f17,stroke-width:2px;

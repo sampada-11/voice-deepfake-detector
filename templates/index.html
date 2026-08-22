@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VoiceGuard AI — Deepfake Detection</title>
+  <title>VoiceGuard AI – Voice Deepfake Detection</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
@@ -11,91 +11,276 @@
 <body>
 
   <!-- NAVBAR -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3">
+  <nav class="navbar navbar-expand-lg navbar-dark py-3">
     <div class="container">
-      <a class="navbar-brand fw-bold fs-4" href="/">
-        <i class="fas fa-shield-alt text-danger me-2"></i>VoiceGuard AI
+      <a class="navbar-brand fs-4" href="/">
+        <i class="fas fa-shield-waveform me-2"></i>VoiceGuard AI
       </a>
-      <div class="navbar-nav ms-auto">
-        <a class="nav-link" href="/">Home</a>
-        <a class="nav-link" href="/dashboard">Demo</a>
-        <a class="nav-link" href="/history">History</a>
-        <a class="nav-link" href="/about">About</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link active" href="/">Home</a>
+          <a class="nav-link" href="/about">About</a>
+          <a class="nav-link" href="/dashboard">Live Demo</a>
+          <a class="nav-link" href="/history">History</a>
+        </div>
       </div>
     </div>
   </nav>
 
   <!-- HERO SECTION -->
-  <section class="hero-section text-white text-center py-5">
-    <div class="container py-5">
-      <span class="badge bg-danger mb-3 px-3 py-2">AI-Powered Cybersecurity</span>
-      <h1 style="color:black;">
-        Detect AI Voice Deepfakes<br>in Real Time
-      </h1>
-      <p class="lead mb-5 text-white-50">
-        Protect your organization from voice cloning scams and financial fraud.<br>
-        Upload any audio — get instant AI analysis.
-      </p>
-      <a href="/dashboard" class="btn btn-danger btn-lg px-5 py-3 me-3">
-        <i class="fas fa-microphone me-2"></i>Try Live Demo
-      </a>
-      <a href="/about" class="btn btn-outline-light btn-lg px-5 py-3">
-        Learn More
-      </a>
-    </div>
-  </section>
-
-  <!-- HOW IT WORKS -->
-  <section class="py-5 bg-dark text-white">
+  <section class="hero-section">
     <div class="container">
-      <h2 class="text-center fw-bold mb-5">How It Works</h2>
-      <div class="row g-4">
-        <div class="col-md-4 text-center">
-          <div class="step-card p-4 rounded">
-            <div class="step-icon mb-3">
-              <i class="fas fa-upload fa-3x text-danger"></i>
-            </div>
-            <h5 class="fw-bold">1. Upload Audio</h5>
-            <p class="text-white-50">Upload any WAV or MP3 voice recording from a call, message, or recording.</p>
+      <div class="row align-items-center">
+        <div class="col-lg-7 text-start">
+          <div class="hero-badge mb-4">
+            <i class="fas fa-microchip me-2"></i> CLASSICAL MACHINE LEARNING
+          </div>
+          <h1 class="hero-title">
+            Voice Deepfake Detection<br>Using Classical Machine Learning
+          </h1>
+          <p class="lead text-muted mb-5 pe-lg-5">
+            Analyze an audio recording using 36 handcrafted acoustic features and an SVM classifier to determine whether the voice is genuine or AI-generated.
+          </p>
+          <div class="d-flex gap-3">
+            <a href="/dashboard" class="btn btn-primary btn-lg">
+              <i class="fas fa-search me-2"></i>Analyze a Voice
+            </a>
+            <a href="/about" class="btn btn-outline-light btn-lg">
+              <i class="fas fa-book-open me-2"></i>How It Works
+            </a>
           </div>
         </div>
-        <div class="col-md-4 text-center">
-          <div class="step-card p-4 rounded">
-            <div class="step-icon mb-3">
-              <i class="fas fa-brain fa-3x text-danger"></i>
+        <div class="col-lg-5 mt-5 mt-lg-0">
+          <!-- Architecture Preview -->
+          <div class="vg-card p-4 position-relative">
+            <h5 class="text-center mb-4 text-white">System Architecture</h5>
+            <div class="d-flex flex-column align-items-center gap-3">
+              <div class="d-flex align-items-center gap-3">
+                <i class="fas fa-file-audio fs-3 text-muted"></i>
+                <span class="fw-semibold">Audio File</span>
+              </div>
+              <i class="fas fa-arrow-down text-muted"></i>
+              <div class="d-flex align-items-center gap-3">
+                <i class="fas fa-wave-square fs-3" style="color: var(--vg-blue);"></i>
+                <span class="fw-semibold">36 Acoustic Features</span>
+              </div>
+              <i class="fas fa-arrow-down text-muted"></i>
+              <div class="d-flex align-items-center gap-3">
+                <i class="fas fa-network-wired fs-3 text-white"></i>
+                <span class="fw-semibold">SVM Classifier (RBF)</span>
+              </div>
+              <i class="fas fa-arrow-down text-muted"></i>
+              <div class="d-flex justify-content-center gap-3 w-100 mt-2">
+                <div class="badge-real py-2 px-3 rounded-pill w-50 text-center">REAL</div>
+                <div class="badge-fake py-2 px-3 rounded-pill w-50 text-center">FAKE</div>
+              </div>
             </div>
-            <h5 class="fw-bold">2. AI Analyzes</h5>
-            <p class="text-white-50">Our model scans pitch, frequency, and speech patterns in under 3 seconds.</p>
-          </div>
-        </div>
-        <div class="col-md-4 text-center">
-          <div class="step-card p-4 rounded">
-            <div class="step-icon mb-3">
-              <i class="fas fa-check-shield fa-3x text-danger"></i>
-            </div>
-            <h5 class="fw-bold">3. Get Result</h5>
-            <p class="text-white-50">Instantly see if the voice is genuine or AI-generated, with confidence score.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- STATS ROW -->
-  <section class="py-4 bg-danger text-white">
+  <!-- METRICS GRID -->
+  <section class="py-5" style="background: rgba(255,255,255,0.01);">
     <div class="container">
-      <div class="row text-center">
-        <div class="col-md-3"><h3 class="fw-bold">91.2%</h3><p class="mb-0">Detection Accuracy</p></div>
-        <div class="col-md-3"><h3 class="fw-bold">&lt; 3s</h3><p class="mb-0">Analysis Time</p></div>
-        <div class="col-md-3"><h3 class="fw-bold">WAV/MP3</h3><p class="mb-0">Supported Formats</p></div>
-        <div class="col-md-3"><h3 class="fw-bold">₹10,000Cr+</h3><p class="mb-0">Annual Fraud Prevented</p></div>
+      <div class="row g-4">
+        <div class="col-md-3 col-6">
+          <div class="vg-card vg-card-hover text-center h-100">
+            <h2 class="text-gradient fw-bold mb-1">98.41%</h2>
+            <small class="text-muted fw-semibold">Random-Split Accuracy</small>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="vg-card vg-card-hover text-center h-100">
+            <h2 class="text-gradient fw-bold mb-1">96.59%</h2>
+            <small class="text-muted fw-semibold">Conversion-Aware Accuracy</small>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="vg-card vg-card-hover text-center h-100">
+            <h2 class="text-gradient fw-bold mb-1">36</h2>
+            <small class="text-muted fw-semibold">Acoustic Features</small>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="vg-card vg-card-hover text-center h-100">
+            <h2 class="text-gradient fw-bold mb-1">1,256</h2>
+            <small class="text-muted fw-semibold">Balanced Samples</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="py-5 mt-5">
+    <div class="container">
+      <h2 class="text-center mb-5">How VoiceGuard Works</h2>
+      <div class="row position-relative">
+        
+        <div class="col-md-3 mb-4 mb-md-0">
+          <div class="pipeline-step">
+            <i class="fas fa-upload"></i>
+            <h5 class="fw-bold text-white">01 Upload</h5>
+            <p class="small text-muted mb-0">Upload a WAV, MP3, OGG, or FLAC recording.</p>
+          </div>
+        </div>
+        
+        <div class="col-md-3 mb-4 mb-md-0">
+          <div class="pipeline-step">
+            <div class="pipeline-connector"></div>
+            <i class="fas fa-chart-bar"></i>
+            <h5 class="fw-bold text-white">02 Extract</h5>
+            <p class="small text-muted mb-0">Compute 36 specific acoustic characteristics.</p>
+          </div>
+        </div>
+        
+        <div class="col-md-3 mb-4 mb-md-0">
+          <div class="pipeline-step">
+            <div class="pipeline-connector"></div>
+            <i class="fas fa-microchip"></i>
+            <h5 class="fw-bold text-white">03 Classify</h5>
+            <p class="small text-muted mb-0">Scale values and run through RBF SVM.</p>
+          </div>
+        </div>
+        
+        <div class="col-md-3 mb-4 mb-md-0">
+          <div class="pipeline-step">
+            <div class="pipeline-connector"></div>
+            <i class="fas fa-check-circle"></i>
+            <h5 class="fw-bold text-white">04 Decide</h5>
+            <p class="small text-muted mb-0">Return a REAL or AI-GENERATED prediction.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT THE MODEL ANALYZES -->
+  <section class="py-5 mt-5 bg-dark" style="background: rgba(0,0,0,0.2) !important;">
+    <div class="container py-4">
+      <div class="row align-items-center mb-5">
+        <div class="col-lg-6">
+          <h2 class="mb-3">What the Model Analyzes</h2>
+          <p class="lead text-muted mb-0">We explicitly extract 36 measurable acoustic properties rather than relying on black-box neural networks.</p>
+        </div>
+      </div>
+      
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="vg-card h-100">
+            <h6 class="text-white mb-2"><i class="fas fa-wave-square me-2" style="color:var(--vg-blue)"></i>MFCC</h6>
+            <p class="small text-muted mb-0">Captures characteristics of the speech spectrum.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="vg-card h-100">
+            <h6 class="text-white mb-2"><i class="fas fa-sun me-2" style="color:var(--vg-blue)"></i>Spectral Centroid</h6>
+            <p class="small text-muted mb-0">Represents the brightness/frequency distribution of the signal.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="vg-card h-100">
+            <h6 class="text-white mb-2"><i class="fas fa-arrows-alt-h me-2" style="color:var(--vg-blue)"></i>Spectral Bandwidth</h6>
+            <p class="small text-muted mb-0">Measures the spread of frequencies around the spectral centroid.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="vg-card h-100">
+            <h6 class="text-white mb-2"><i class="fas fa-level-down-alt me-2" style="color:var(--vg-blue)"></i>Spectral Rolloff</h6>
+            <p class="small text-muted mb-0">Indicates where most of the signal's spectral energy is concentrated.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="vg-card h-100">
+            <h6 class="text-white mb-2"><i class="fas fa-random me-2" style="color:var(--vg-blue)"></i>Zero Crossing Rate</h6>
+            <p class="small text-muted mb-0">Measures how frequently the waveform crosses zero.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="vg-card h-100">
+            <h6 class="text-white mb-2"><i class="fas fa-bolt me-2" style="color:var(--vg-blue)"></i>RMS Energy</h6>
+            <p class="small text-muted mb-0">Represents the overall energy level of the audio.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODEL PERFORMANCE & EXPLAINABILITY -->
+  <section class="py-5 mt-5">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-6">
+          <h3 class="mb-4">Model Performance</h3>
+          <p class="text-muted mb-4">Random Stratified Split Evaluation</p>
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="p-3 border rounded border-secondary border-opacity-25 text-center">
+                <h4 class="text-white mb-1">98.41%</h4>
+                <small class="text-muted">Accuracy</small>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-3 border rounded border-secondary border-opacity-25 text-center">
+                <h4 class="text-white mb-1">100%</h4>
+                <small class="text-muted">Precision</small>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-3 border rounded border-secondary border-opacity-25 text-center">
+                <h4 class="text-white mb-1">96.83%</h4>
+                <small class="text-muted">Recall</small>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-3 border rounded border-secondary border-opacity-25 text-center">
+                <h4 class="text-white mb-1">98.39%</h4>
+                <small class="text-muted">F1 Score</small>
+              </div>
+            </div>
+          </div>
+          <div class="p-3 border rounded border-secondary border-opacity-25 text-center mt-3">
+            <h4 class="text-white mb-1">99.27%</h4>
+            <small class="text-muted">ROC-AUC</small>
+          </div>
+        </div>
+        <div class="col-lg-6 d-flex flex-column justify-content-center">
+          <h3 class="mb-4">Built for Explainability</h3>
+          <p class="text-muted mb-4">
+            Instead of directly processing raw audio with a deep neural network, this project explicitly extracts measurable acoustic properties and feeds them into a classical ML classifier.
+          </p>
+          <p class="text-muted mb-5">
+            This approach ensures that every prediction is rooted in clearly defined acoustic characteristics, prioritizing interpretability and efficiency over black-box complexity.
+          </p>
+          <div>
+            <a href="/dashboard" class="btn btn-primary btn-lg px-4">
+              Try VoiceGuard AI <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer class="bg-black text-white-50 text-center py-4">
-    <p class="mb-0">VoiceGuard AI — Built by [Your Name] | [Your College] | 2025</p>
+  <footer class="footer text-center">
+    <div class="container">
+      <h5 class="text-white fw-bold mb-2">VoiceGuard AI</h5>
+      <p class="text-muted small mb-4">Voice Deepfake Detection using Classical Machine Learning</p>
+      <div class="d-flex justify-content-center gap-3 mb-4">
+        <span class="badge bg-secondary bg-opacity-25 text-light fw-normal px-3 py-2 border border-secondary border-opacity-50">Python</span>
+        <span class="badge bg-secondary bg-opacity-25 text-light fw-normal px-3 py-2 border border-secondary border-opacity-50">Flask</span>
+        <span class="badge bg-secondary bg-opacity-25 text-light fw-normal px-3 py-2 border border-secondary border-opacity-50">Scikit-learn</span>
+        <span class="badge bg-secondary bg-opacity-25 text-light fw-normal px-3 py-2 border border-secondary border-opacity-50">Librosa</span>
+      </div>
+      <p class="text-muted small mb-0 opacity-50">Academic project</p>
+    </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

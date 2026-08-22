@@ -1,0 +1,9 @@
+﻿graph LR
+    A[DeepVoice Dataset HuggingFace] --> B[Dataset Inspection 5053 samples]
+    B --> C[Class Balancing 628 REAL + 628 FAKE]
+    C --> D[Audio Decoding 16kHz Mono]
+    D --> E[Feature Extraction 36 features]
+    E --> F[EDA and Validation]
+    F --> G[StandardScaler + Model Training LR SVM RF]
+    G --> H[Evaluation and Selection]
+    H --> I[Serialize detector.pkl 93.7 KB]

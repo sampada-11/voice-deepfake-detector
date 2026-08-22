@@ -1,0 +1,8 @@
+Flask
+Werkzeug
+librosa
+soundfile
+numpy
+pandas
+scikit-learn
+joblib

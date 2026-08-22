@@ -1,0 +1,12 @@
+graph TD
+    A[User] --> B[Browser]
+    B -->|POST /analyze| C[Flask Route]
+    C --> D[File Validation]
+    D --> E[Temporary Upload]
+    E --> F[Duration Check]
+    F --> G[Feature Extraction]
+    G --> H[Model Prediction]
+    H --> I[SQLite Logging]
+    I --> J[JSON Response]
+    J --> K[Frontend Display]
+    classDef default fill:#e0f7fa,stroke:#006064,stroke-width:2px;

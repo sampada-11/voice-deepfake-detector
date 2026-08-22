@@ -2,88 +2,319 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>VoiceGuard AI — About</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - VoiceGuard AI</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body class="bg-dark text-white">
+<body>
 
-  <nav class="navbar navbar-dark bg-black py-3">
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark py-3">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="/">
-        <i class="fas fa-shield-alt text-danger me-2"></i>VoiceGuard AI
+      <a class="navbar-brand fs-4" href="/">
+        <i class="fas fa-shield-waveform me-2"></i>VoiceGuard AI
       </a>
-      <div class="navbar-nav ms-auto flex-row gap-3">
-        <a class="nav-link" href="/">Home</a>
-        <a class="nav-link" href="/dashboard">Demo</a>
-        <a class="nav-link" href="/history">History</a>
-        <a class="nav-link text-danger fw-bold" href="/about">About</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link active" href="/about">About</a>
+          <a class="nav-link" href="/dashboard">Live Demo</a>
+          <a class="nav-link" href="/history">History</a>
+        </div>
       </div>
     </div>
   </nav>
 
-  <div class="container py-5">
-    <h2 class="fw-bold mb-2"><i class="fas fa-info-circle text-danger me-2"></i>About This Project</h2>
-    <p class="text-white-50 mb-5">Understanding the problem, the solution, and the technology</p>
+  <!-- HEADER -->
+  <section class="py-5" style="background: radial-gradient(circle at top, rgba(59, 130, 246, 0.05), transparent 70%);">
+    <div class="container py-4 text-center">
+      <h1 class="display-5 fw-bold text-white mb-3">About VoiceGuard</h1>
+      <p class="lead text-muted mx-auto" style="max-width: 700px;">
+        Understanding the problem, approach, and technology behind the classical machine learning detector.
+      </p>
+    </div>
+  </section>
 
-    <div class="row g-4">
-      <div class="col-md-6">
-        <div class="card bg-secondary bg-opacity-25 border-secondary h-100">
-          <div class="card-body p-4">
-            <h5 class="text-danger fw-bold"><i class="fas fa-exclamation-triangle me-2"></i>The Problem</h5>
-            <p>AI voice cloning has made it possible to generate convincing fake voices of real people using only 3–5 seconds of audio. Fraudsters use this to impersonate bank managers, executives, and family members to authorize transactions or extract sensitive information.</p>
-            <p class="text-white-50 small">India loses over ₹10,000 crore annually to voice-based financial fraud.</p>
+  <!-- MAIN CONTENT -->
+  <div class="container pb-5">
+    
+    <!-- 1. The Problem -->
+    <section class="mb-5">
+      <div class="vg-card" style="border-left: 4px solid var(--vg-red);">
+        <h3 class="mb-3 text-white"><i class="fas fa-exclamation-triangle me-2 text-danger"></i> The Problem</h3>
+        <p class="text-muted mb-0">
+          Voice cloning and synthetic speech technologies have advanced rapidly, allowing bad actors to generate highly realistic deepfakes of human voices from only a few seconds of reference audio. Distinguishing genuine speech from AI-generated speech is incredibly difficult for the human ear, creating significant security vulnerabilities in biometric authentication, phone banking, and digital trust.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Our Approach -->
+    <section class="mb-5">
+      <h3 class="mb-4 text-white">Our Approach</h3>
+      <div class="vg-card overflow-auto">
+        <div class="d-flex align-items-center justify-content-between text-center" style="min-width: 800px;">
+          <div class="px-3">
+            <i class="fas fa-file-audio fs-2 text-white mb-2"></i><br>
+            <span class="small fw-semibold text-muted">Audio</span>
+          </div>
+          <i class="fas fa-arrow-right text-muted"></i>
+          <div class="px-3">
+            <i class="fas fa-wave-square fs-2 text-primary mb-2"></i><br>
+            <span class="small fw-semibold text-muted">Preprocessing</span>
+          </div>
+          <i class="fas fa-arrow-right text-muted"></i>
+          <div class="px-3">
+            <i class="fas fa-chart-line fs-2 text-info mb-2"></i><br>
+            <span class="small fw-semibold text-muted">36 Acoustic Features</span>
+          </div>
+          <i class="fas fa-arrow-right text-muted"></i>
+          <div class="px-3">
+            <i class="fas fa-compress-arrows-alt fs-2 text-warning mb-2"></i><br>
+            <span class="small fw-semibold text-muted">StandardScaler</span>
+          </div>
+          <i class="fas fa-arrow-right text-muted"></i>
+          <div class="px-3">
+            <i class="fas fa-brain fs-2 text-danger mb-2"></i><br>
+            <span class="small fw-semibold text-white">SVM (RBF)</span>
+          </div>
+          <i class="fas fa-arrow-right text-muted"></i>
+          <div class="px-3">
+            <i class="fas fa-check-double fs-2 text-success mb-2"></i><br>
+            <span class="small fw-bold text-white">REAL / FAKE</span>
           </div>
         </div>
       </div>
-      <div class="col-md-6">
-        <div class="card bg-secondary bg-opacity-25 border-secondary h-100">
-          <div class="card-body p-4">
-            <h5 class="text-danger fw-bold"><i class="fas fa-lightbulb me-2"></i>Our Solution</h5>
-            <p>VoiceGuard AI uses a transformer-based deep learning model to analyze voice recordings and detect AI-generated audio. The system examines acoustic features, pitch consistency, and spectral patterns to identify synthetic voices.</p>
-            <p class="text-white-50 small">Result delivered in under 3 seconds with 91%+ accuracy.</p>
+    </section>
+
+    <!-- 3. Why Classical ML -->
+    <section class="mb-5">
+      <h3 class="mb-4 text-white">Why Classical Machine Learning?</h3>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <ul class="list-group list-group-flush bg-transparent">
+            <li class="list-group-item bg-transparent text-muted border-secondary border-opacity-25 py-3">
+              <i class="fas fa-check text-primary me-2"></i> <strong>Interpretability:</strong> We know exactly which acoustic features drive the prediction, unlike black-box deep neural networks.
+            </li>
+            <li class="list-group-item bg-transparent text-muted border-secondary border-opacity-25 py-3">
+              <i class="fas fa-check text-primary me-2"></i> <strong>Lightweight Inference:</strong> Can run instantly on standard CPU hardware without requiring expensive GPUs.
+            </li>
+          </ul>
+        </div>
+        <div class="col-md-6">
+          <ul class="list-group list-group-flush bg-transparent">
+            <li class="list-group-item bg-transparent text-muted border-secondary border-opacity-25 py-3">
+              <i class="fas fa-check text-primary me-2"></i> <strong>Feature Engineering:</strong> Allows direct study of the physical and spectral differences between human vocal cords and digital vocoders.
+            </li>
+            <li class="list-group-item bg-transparent text-muted border-secondary border-opacity-25 py-3">
+              <i class="fas fa-check text-primary me-2"></i> <strong>Academic Suitability:</strong> Demonstrates a fundamental understanding of signal processing and statistical machine learning.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Dataset -->
+    <section class="mb-5">
+      <h3 class="mb-4 text-white">Dataset</h3>
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="vg-card h-100">
+            <h6 class="text-white">Source</h6>
+            <p class="text-muted font-monospace small mb-4">SpeechAntiSpoofingBenchmarks/DeepVoice</p>
+            <h6 class="text-white">Technical Specs</h6>
+            <p class="text-muted small mb-0">Sample Rate: 16,000 Hz</p>
+            <p class="text-muted small mb-0">Channels: Mono</p>
+            <p class="text-muted small mb-0">Feature Vector: 36 dimensions</p>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <div class="p-4 border rounded border-secondary border-opacity-25 text-center bg-dark bg-opacity-25">
+                <h3 class="text-white mb-0">1,256</h3>
+                <small class="text-muted">Modeling Samples</small>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-4 border rounded border-secondary border-opacity-25 text-center bg-dark bg-opacity-25">
+                <h3 class="text-white mb-0">Balanced</h3>
+                <small class="text-muted">Dataset Strategy</small>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 border rounded border-success border-opacity-25 text-center" style="background: rgba(16, 185, 129, 0.05);">
+                <h4 class="text-success mb-0">628</h4>
+                <small class="text-success opacity-75">REAL Samples</small>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 border rounded border-danger border-opacity-25 text-center" style="background: rgba(239, 68, 68, 0.05);">
+                <h4 class="text-danger mb-0">628</h4>
+                <small class="text-danger opacity-75">FAKE Samples</small>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <h4 class="fw-bold mt-5 mb-4">Real-World Use Cases</h4>
-    <div class="row g-3">
-      {% for case in [
-        ("university", "Banking", "Detect fake voice calls impersonating bank officials before authorizing transactions."),
-        ("headset", "Call Centers", "Screen incoming calls in real time to flag potential social engineering attacks."),
-        ("file-contract", "Legal Evidence", "Verify whether voice recordings submitted as evidence are authentic."),
-        ("shield-alt", "Insurance", "Detect fraudulent voice claims in insurance verification calls.")
-      ] %}
-      <div class="col-md-6">
-        <div class="d-flex align-items-start p-3 bg-secondary bg-opacity-10 rounded">
-          <i class="fas fa-{{ case[0] }} fa-2x text-danger me-3 mt-1"></i>
-          <div>
-            <h6 class="fw-bold mb-1">{{ case[1] }}</h6>
-            <p class="text-white-50 small mb-0">{{ case[2] }}</p>
+    <!-- 5. Feature Engineering -->
+    <section class="mb-5">
+      <h3 class="mb-4 text-white">Feature Engineering (36 Features)</h3>
+      <div class="row g-3">
+        <div class="col-md-4 col-sm-6">
+          <div class="vg-card py-3">
+            <h5 class="text-white mb-1">26</h5>
+            <small class="text-muted fw-semibold">MFCC Features</small>
+            <div class="small text-muted mt-2 opacity-75">13 Means<br>13 Standard Deviations</div>
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-6">
+          <div class="vg-card py-3">
+            <h5 class="text-white mb-1">2</h5>
+            <small class="text-muted fw-semibold">Spectral Centroid</small>
+            <div class="small text-muted mt-2 opacity-75">Mean & Std Dev</div>
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-6">
+          <div class="vg-card py-3">
+            <h5 class="text-white mb-1">2</h5>
+            <small class="text-muted fw-semibold">Spectral Bandwidth</small>
+            <div class="small text-muted mt-2 opacity-75">Mean & Std Dev</div>
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-6">
+          <div class="vg-card py-3">
+            <h5 class="text-white mb-1">2</h5>
+            <small class="text-muted fw-semibold">Spectral Rolloff</small>
+            <div class="small text-muted mt-2 opacity-75">Mean & Std Dev</div>
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-6">
+          <div class="vg-card py-3">
+            <h5 class="text-white mb-1">2</h5>
+            <small class="text-muted fw-semibold">Zero Crossing Rate</small>
+            <div class="small text-muted mt-2 opacity-75">Mean & Std Dev</div>
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-6">
+          <div class="vg-card py-3">
+            <h5 class="text-white mb-1">2</h5>
+            <small class="text-muted fw-semibold">RMS Energy</small>
+            <div class="small text-muted mt-2 opacity-75">Mean & Std Dev</div>
           </div>
         </div>
       </div>
-      {% endfor %}
-    </div>
+    </section>
 
-    <h4 class="fw-bold mt-5 mb-4">Technology Stack</h4>
-    <div class="row g-3">
-      {% for tech in [
-        ("Python + Flask", "Backend framework"),
-        ("Hugging Face Transformers", "AI model loading"),
-        ("Wav2Vec2 / Audio Classifier", "Deepfake detection model"),
-        ("SQLite", "Detection history database"),
-        ("Bootstrap 5", "Frontend UI"),
-        ("Render.com", "Cloud deployment")
-      ] %}
-      <div class="col-md-4">
-        <span class="badge bg-danger me-1">{{ tech[0] }}</span>
-        <small class="text-white-50">{{ tech[1] }}</small>
+    <!-- 6. Model Selection -->
+    <section class="mb-5">
+      <h3 class="mb-4 text-white">Model Selection</h3>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="vg-card text-center h-100 opacity-75">
+            <small class="text-muted d-block mb-2">Logistic Regression</small>
+            <h3 class="text-white mb-0">85.71%</h3>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="vg-card text-center h-100" style="border-color: var(--vg-blue); box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);">
+            <div class="badge bg-primary mb-2">Selected Model</div>
+            <small class="text-white d-block mb-1">SVM (RBF Kernel)</small>
+            <h3 class="text-white mb-0">98.41%</h3>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="vg-card text-center h-100 opacity-75">
+            <small class="text-muted d-block mb-2">Random Forest</small>
+            <h3 class="text-white mb-0">96.43%</h3>
+          </div>
+        </div>
       </div>
-      {% endfor %}
-    </div>
+    </section>
+
+    <!-- 7. Tech Stack -->
+    <section class="mb-5">
+      <h3 class="mb-4 text-white">Technology Stack</h3>
+      <div class="row g-3">
+        <div class="col-lg-3 col-md-4 col-6">
+          <div class="p-3 border rounded border-secondary border-opacity-25 bg-dark bg-opacity-25">
+            <strong class="text-white d-block">Python</strong><small class="text-muted">Core language</small>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-6">
+          <div class="p-3 border rounded border-secondary border-opacity-25 bg-dark bg-opacity-25">
+            <strong class="text-white d-block">Flask</strong><small class="text-muted">Web framework</small>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-6">
+          <div class="p-3 border rounded border-secondary border-opacity-25 bg-dark bg-opacity-25">
+            <strong class="text-white d-block">Librosa</strong><small class="text-muted">Audio processing</small>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-6">
+          <div class="p-3 border rounded border-secondary border-opacity-25 bg-dark bg-opacity-25">
+            <strong class="text-white d-block">SoundFile</strong><small class="text-muted">Audio I/O</small>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-6">
+          <div class="p-3 border rounded border-secondary border-opacity-25 bg-dark bg-opacity-25">
+            <strong class="text-white d-block">NumPy / Pandas</strong><small class="text-muted">Data manipulation</small>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-6">
+          <div class="p-3 border rounded border-secondary border-opacity-25 bg-dark bg-opacity-25">
+            <strong class="text-white d-block">Scikit-learn</strong><small class="text-muted">ML algorithms</small>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-6">
+          <div class="p-3 border rounded border-secondary border-opacity-25 bg-dark bg-opacity-25">
+            <strong class="text-white d-block">Joblib</strong><small class="text-muted">Model serialization</small>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-6">
+          <div class="p-3 border rounded border-secondary border-opacity-25 bg-dark bg-opacity-25">
+            <strong class="text-white d-block">SQLite</strong><small class="text-muted">History database</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Limitations -->
+    <section class="mb-5">
+      <div class="p-4 border rounded border-warning border-opacity-50" style="background: rgba(245, 158, 11, 0.05);">
+        <h4 class="text-warning mb-3"><i class="fas fa-info-circle me-2"></i> Known Limitations</h4>
+        <ul class="text-muted mb-0 pl-3">
+          <li class="mb-2"><strong>Dataset-Specific Results:</strong> The 98.41% accuracy reflects performance strictly within the DeepVoice dataset distribution.</li>
+          <li class="mb-2"><strong>Short Audio:</strong> Recordings below 0.5 seconds cannot be accurately processed and are rejected.</li>
+          <li class="mb-2"><strong>Unseen Generators:</strong> State-of-the-art voice generators not present in the training set may behave differently acoustically.</li>
+          <li class="mb-2"><strong>Distribution Shift:</strong> Handcrafted features are highly sensitive to background noise and extreme MP3 compression, which may lead to false positives on low-quality phone recordings.</li>
+        </ul>
+      </div>
+    </section>
+
   </div>
 
+  <!-- FOOTER -->
+  <footer class="footer text-center mt-0">
+    <div class="container">
+      <h5 class="text-white fw-bold mb-2">VoiceGuard AI</h5>
+      <p class="text-muted small mb-4">Voice Deepfake Detection using Classical Machine Learning</p>
+      <div class="d-flex justify-content-center gap-3 mb-4">
+        <span class="badge bg-secondary bg-opacity-25 text-light fw-normal px-3 py-2 border border-secondary border-opacity-50">Python</span>
+        <span class="badge bg-secondary bg-opacity-25 text-light fw-normal px-3 py-2 border border-secondary border-opacity-50">Flask</span>
+        <span class="badge bg-secondary bg-opacity-25 text-light fw-normal px-3 py-2 border border-secondary border-opacity-50">Scikit-learn</span>
+        <span class="badge bg-secondary bg-opacity-25 text-light fw-normal px-3 py-2 border border-secondary border-opacity-50">Librosa</span>
+      </div>
+      <p class="text-muted small mb-0 opacity-50">Academic project</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

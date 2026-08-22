@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant User
+    participant Browser
+    participant Flask
+    participant Feature Extractor
+    participant SVM
+    participant SQLite
+    
+    User->>Browser: Upload Audio
+    Browser->>Flask: POST /analyze
+    Flask->>Feature Extractor: Extract 36 Features
+    Feature Extractor-->>Flask: 36-dim Vector
+    Flask->>SVM: Predict
+    SVM-->>Flask: REAL/FAKE + Confidence
+    Flask->>SQLite: Log detection
+    SQLite-->>Flask: Success
+    Flask-->>Browser: JSON response
+    Browser-->>User: Display result

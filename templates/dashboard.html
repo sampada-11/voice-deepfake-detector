@@ -2,88 +2,116 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>VoiceGuard AI — Detection Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Demo - VoiceGuard AI</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body class="bg-dark text-white">
+<body>
 
   <!-- NAVBAR -->
-  <nav class="navbar navbar-dark bg-black py-3">
+  <nav class="navbar navbar-expand-lg navbar-dark py-3">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="/">
-        <i class="fas fa-shield-alt text-danger me-2"></i>VoiceGuard AI
+      <a class="navbar-brand fs-4" href="/">
+        <i class="fas fa-shield-waveform me-2"></i>VoiceGuard AI
       </a>
-      <div class="navbar-nav ms-auto flex-row gap-3">
-        <a class="nav-link" href="/">Home</a>
-        <a class="nav-link text-danger fw-bold" href="/dashboard">Demo</a>
-        <a class="nav-link" href="/history">History</a>
-        <a class="nav-link" href="/about">About</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link" href="/about">About</a>
+          <a class="nav-link active" href="/dashboard">Live Demo</a>
+          <a class="nav-link" href="/history">History</a>
+        </div>
       </div>
     </div>
   </nav>
 
-  <div class="container py-5">
+  <!-- MAIN ANALYSIS CONSOLE -->
+  <div class="container py-5 my-3">
     <div class="row justify-content-center">
       <div class="col-lg-8">
+        
+        <div class="text-center mb-5">
+          <h1 class="display-6 fw-bold text-white mb-3">Live Voice Analysis</h1>
+          <p class="lead text-muted">Upload an audio file and let the classical ML pipeline analyze its acoustic characteristics.</p>
+        </div>
 
-        <h2 class="text-center fw-bold mb-2">
-          <i class="fas fa-microphone-alt text-danger me-2"></i>Voice Analysis Dashboard
-        </h2>
-        <p class="text-center text-white-50 mb-5">Upload a voice recording to detect if it is real or AI-generated</p>
-
-        <!-- UPLOAD CARD -->
-        <div class="card bg-secondary bg-opacity-25 border-secondary mb-4">
-          <div class="card-body p-4">
-
+        <div class="vg-card p-4 p-md-5">
+          
+          <!-- UPLOAD FORM -->
+          <form id="uploadForm">
+            <!-- Hidden Input -->
+            <input type="file" id="audioFile" class="d-none" accept=".wav,.mp3,.ogg,.flac">
+            
             <!-- Drop Zone -->
-            <div id="dropZone" class="drop-zone text-center p-5 mb-4 rounded border border-secondary border-dashed">
-              <i class="fas fa-cloud-upload-alt fa-3x text-danger mb-3"></i>
-              <h5>Drag & Drop Audio File Here</h5>
-              <p class="text-white-50">or</p>
-              <label class="btn btn-outline-danger">
-                Browse File
-                <input type="file" id="audioFile" accept=".wav,.mp3,.ogg,.flac" hidden>
-              </label>
-              <p class="text-white-50 mt-2 small">Supports WAV, MP3, OGG, FLAC — Max 10MB</p>
+            <div id="dropZone" class="drop-zone mb-4" onclick="document.getElementById('audioFile').click()">
+              <i class="fas fa-microphone-lines"></i>
+              <h4 class="text-white mb-2">Drag & Drop Audio</h4>
+              <p class="text-muted mb-3">or <span class="text-primary text-decoration-underline">Browse Files</span></p>
+              <div class="d-flex justify-content-center gap-3">
+                <span class="badge bg-dark border border-secondary text-muted">WAV</span>
+                <span class="badge bg-dark border border-secondary text-muted">MP3</span>
+                <span class="badge bg-dark border border-secondary text-muted">OGG</span>
+                <span class="badge bg-dark border border-secondary text-muted">FLAC</span>
+              </div>
+              <small class="text-muted d-block mt-3 opacity-50">Maximum 10 MB</small>
             </div>
 
-            <!-- Selected File Info -->
-            <div id="fileInfo" class="alert alert-secondary d-none mb-3">
-              <i class="fas fa-file-audio me-2"></i>
-              <span id="fileName">No file selected</span>
+            <!-- File Info (Hidden by default) -->
+            <div id="fileInfo" class="d-none mb-4 p-3 border rounded border-secondary border-opacity-25 bg-dark bg-opacity-25 d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center">
+                <i class="fas fa-file-audio text-primary fs-4 me-3"></i>
+                <div>
+                  <h6 class="text-white mb-0" id="fileName">filename.wav</h6>
+                  <small class="text-muted" id="fileDetails">Ready for analysis</small>
+                </div>
+              </div>
+              <button type="button" class="btn-close btn-close-white" aria-label="Close" onclick="resetForm(event)"></button>
             </div>
 
             <!-- Analyze Button -->
-            <div class="d-grid">
-              <button id="analyzeBtn" onclick="analyzeAudio()" 
-                      class="btn btn-danger btn-lg py-3" disabled>
-                <i class="fas fa-search me-2"></i>Analyze Audio
-              </button>
-            </div>
+            <button type="button" id="analyzeBtn" class="btn btn-primary btn-lg w-100 py-3 fw-bold fs-5" disabled onclick="analyzeAudio()">
+              <i class="fas fa-search me-2"></i>Analyze Audio
+            </button>
+          </form>
 
+          <!-- LOADING STATE -->
+          <div id="loadingCard" class="d-none text-center py-5 mt-3">
+            <i class="fas fa-wave-square pulse-icon mb-4"></i>
+            <h5 class="text-white mb-2" id="loadingText">Extracting acoustic features...</h5>
+            <p class="text-muted">Running SVM classification and generating prediction.</p>
           </div>
-        </div>
 
-        <!-- RESULT CARD (hidden until analysis) -->
-        <div id="resultCard" class="card border-0 d-none mb-4">
-          <div class="card-body p-4 text-center" id="resultBody">
-            <!-- Result injected by JavaScript -->
+          <!-- RESULT CARD (Injected via JS) -->
+          <div id="resultCard" class="d-none mt-4">
+            <div id="resultBody"></div>
           </div>
-        </div>
 
-        <!-- LOADING SPINNER (hidden until analysis starts) -->
-        <div id="loadingCard" class="text-center py-4 d-none">
-          <div class="spinner-border text-danger mb-3" style="width:3rem;height:3rem;"></div>
-          <p class="text-white-50">AI is analyzing the audio... please wait</p>
         </div>
-
       </div>
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- FOOTER -->
+  <footer class="footer text-center mt-5">
+    <div class="container">
+      <h5 class="text-white fw-bold mb-2">VoiceGuard AI</h5>
+      <p class="text-muted small mb-4">Voice Deepfake Detection using Classical Machine Learning</p>
+      <div class="d-flex justify-content-center gap-3 mb-4">
+        <span class="badge bg-secondary bg-opacity-25 text-light fw-normal px-3 py-2 border border-secondary border-opacity-50">Python</span>
+        <span class="badge bg-secondary bg-opacity-25 text-light fw-normal px-3 py-2 border border-secondary border-opacity-50">Flask</span>
+        <span class="badge bg-secondary bg-opacity-25 text-light fw-normal px-3 py-2 border border-secondary border-opacity-50">Scikit-learn</span>
+        <span class="badge bg-secondary bg-opacity-25 text-light fw-normal px-3 py-2 border border-secondary border-opacity-50">Librosa</span>
+      </div>
+      <p class="text-muted small mb-0 opacity-50">Academic project</p>
+    </div>
+  </footer>
+
   <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
