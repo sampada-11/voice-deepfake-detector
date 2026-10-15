@@ -1,173 +1,243 @@
-# Voice Deepfake Detector
+# Voice Deepfake & Scam Defense System ("Is This Scam?")
 
 ## 1. Project Overview
-This system detects whether an uploaded voice recording is REAL or AI-GENERATED/FAKE using handcrafted acoustic features and classical machine learning. 
+This project is an AI-powered scam defense and voice deepfake detection platform designed to protect users—especially seniors and vulnerable individuals—against modern social engineering attacks, digital arrest scams, AI voice cloning, and smishing/phishing threats.
 
-*Note: The original repository used a pretrained deep-learning audio classifier. This version was completely transformed into a classical ML pipeline to study and demonstrate feature engineering and traditional ML classification. It should not be expected to detect every AI voice generator flawlessly.*
+Originally conceived as a classical ML acoustic voice deepfake detector, the system has expanded into a **multi-pillar defense architecture**:
+1. **Voice Call Check**: Handcrafted acoustic feature extraction combined with an RBF-SVM classifier + automated speech recognition (ASR) semantic threat analysis.
+2. **Message Check**: Heuristic and regex-based NLP engine analyzing SMS and WhatsApp messages for Indian cyber fraud patterns (e.g., electricity cutoff, KYC/PAN expiry, courier customs, digital arrest).
+3. **Link Check**: Malicious URL scanner detecting typosquatting of protected Indian brands/banks, URL shorteners, raw IP destinations, and high-risk TLDs.
+4. **Traffic Light Fusion Engine**: Synthesizes acoustic predictions and semantic indicators into an intuitive **Red / Amber / Green** warning system with immediate safety actions (e.g., *"HANG UP"*, *"CALL MY SON"*, *"Ask Family?"*).
+
+---
 
 ## 2. Problem Statement
-The proliferation of AI voice cloning has made it possible to generate convincing fake voices of real people using only seconds of audio. Distinguishing human speech from AI-generated deepfake speech is a critical challenge in preventing fraud and social engineering attacks.
+The rise of consumer-grade generative AI and voice cloning tools has enabled cybercriminals to orchestrate convincing social engineering attacks using only seconds of targeted audio. Concurrently, Indian citizens face rampant smishing scams (electricity bill disconnection threats, fake bank KYC updates, courier parcel extortion, and "digital arrest" impersonation). 
 
-## 3. Project Objective
-The objective of this project is to investigate whether handcrafted acoustic characteristics, combined with classical ML algorithms, can effectively distinguish real and synthetic speech.
+Detecting these threats requires a multi-layered approach: acoustic verification to determine if a voice is synthetic, paired with linguistic and domain verification to detect extortion and deception tactics.
 
-## 4. Machine Learning Pipeline
-The detection system relies on the following classical pipeline:
-`Audio → Audio preprocessing → Acoustic feature extraction → 36-dimensional feature vector → StandardScaler → Classical ML classifier → REAL / FAKE prediction → Confidence score`
+---
 
-Feature extraction is performed natively using `librosa` and `soundfile`.
+## 3. System Architecture & Detection Pillars
 
-## 5. Dataset
-The project utilizes the **DeepVoice** dataset (SpeechAntiSpoofingBenchmarks/DeepVoice).
-- Original dataset samples inspected: 5,053
-- REAL: 628
-- FAKE: 4,425
-- Audio sampling rate: 16 kHz (mono)
-- Feature-building dataset used for modeling: 1,256 samples
-- Final modeling dataset: 628 REAL + 628 FAKE
-
-*Reason for balancing*: The final dataset was balanced to avoid the strong original class imbalance affecting model learning. The modeling dataset is a balanced subset of the inspected dataset.
-
-## 6. Feature Engineering
-We extract exactly **36 acoustic features** from the raw audio waveform:
-- 13 MFCC means
-- 13 MFCC standard deviations
-- 2 spectral centroid statistics (mean, std)
-- 2 spectral bandwidth statistics (mean, std)
-- 2 spectral rolloff statistics (mean, std)
-- 2 zero-crossing-rate statistics (mean, std)
-- 2 RMS energy statistics (mean, std)
-
-These features are useful for representing acoustic characteristics because they quantify the physical properties of the sound wave, including the spectral envelope (MFCCs), brightness, frequency spread, and energy variations that often differ between natural vocal tracts and synthetic vocoders.
-
-## 7. Exploratory Data Analysis
-- The dataset contained no NaN values and no infinite values.
-- The final modeling dataset was perfectly balanced.
-- Analysis revealed feature-scale differences, requiring standardization.
-- Some acoustic features were strongly correlated.
-- Spectral features showed substantial class-wise differences between REAL and FAKE samples.
-- Outliers were retained rather than automatically removed.
-
-*(Note: These features demonstrated discriminative capability on this specific dataset distribution, but are not claimed to be universally discriminative.)*
-
-## 8. Models Compared
-Three models were evaluated during the baseline testing:
-
-### Logistic Regression
-- Accuracy: 85.71%
-- F1: 85.60%
-- ROC-AUC: 93.56%
-
-### SVM (RBF)
-- Accuracy: 98.41%
-- F1: 98.39%
-- ROC-AUC: 99.27%
-
-### Random Forest
-- Accuracy: 96.43%
-- F1: 96.41%
-- ROC-AUC: 98.88%
-
-**SVM (RBF)** was selected as the final model based on its superior baseline evaluation performance.
-
-## 9. Conversion-Aware Evaluation
-To test the model's robustness, a second evaluation was performed where fake conversion pairs (source speaker to target speaker) were entirely held out from training.
-- Train conversion pairs: 42
-- Held-out conversion pairs: 11
-- No conversion-pair overlap between train and test.
-
-**Results:**
-- **SVM:** Accuracy: 96.59%, F1: 96.65%, ROC-AUC: 99.31%
-- **Random Forest:** Accuracy: 96.59%, F1: 96.68%, ROC-AUC: 99.11%
-- **Logistic Regression:** Accuracy: 82.95%, F1: 81.93%, ROC-AUC: 93.32%
-
-This provides a more challenging evaluation of generalization across unseen conversion pairs. This does not guarantee universal real-world generalization.
-
-## 10. Final Model
-- **Model:** SVM with RBF kernel
-- **Pipeline:** Includes a `StandardScaler` applied prior to the SVM.
-- **Saved as:** `models/detector.pkl` (approx 92 KB)
-- **Metadata:** `models/model_metadata.json` stores the exact 36 feature names/order to prevent inference feature-order bugs.
-
-## 11. Web Application Architecture
-The deployment architecture is entirely classical and local:
-`Browser → Flask → Audio validation → Feature extraction → Saved SVM pipeline → Prediction → SQLite history → JSON response → Frontend result display`
-
-The frontend utilizes the existing Flask, Jinja, and Bootstrap structure.
-
-## 12. Application Features
-- Audio upload (WAV, MP3, OGG, FLAC)
-- REAL/FAKE classification
-- Confidence score based on the model's estimated class probability
-- Audio duration calculation
-- Prediction history
-- SQLite logging
-- Minimum audio duration validation (rejects <0.5s audio)
-- Temporary upload cleanup.
-
-## 13. Installation
-To run the project on Windows:
-
-```powershell
-python -m venv venv
-.\venv\Scripts\activate
-pip install -r requirements.txt
-python app.py
 ```
-*Note: `models/detector.pkl` must exist in the directory before starting the application.*
+                                ┌──────────────────────────────────────────────┐
+                                │          User Interface (Web App)            │
+                                └──────────────────────┬───────────────────────┘
+                                                       │
+                 ┌─────────────────────────────────────┼─────────────────────────────────────┐
+                 │                                     │                                     │
+                 ▼                                     ▼                                     ▼
+      ┌─────────────────────┐               ┌─────────────────────┐               ┌─────────────────────┐
+      │  Voice Call Check   │               │    Message Check    │               │     Link Check      │
+      └──────────┬──────────┘               └──────────┬──────────┘               └──────────┬──────────┘
+                 │                                     │                                     │
+        ┌────────┴────────┐                            │                                     │
+        ▼                 ▼                            │                                     │
+ ┌─────────────┐   ┌─────────────┐                     │                                     │
+ │ Acoustic ML │   │   NLP ASR   │                     │                                     │
+ │ (36 Feats + │   │  Semantic   │                     │                                     │
+ │  RBF SVM)   │   │  Keywords   │                     │                                     │
+ └──────┬──────┘   └──────┬──────┘                     │                                     │
+        │                 │                            │                                     │
+        └────────┬────────┘                            │                                     │
+                 ▼                                     ▼                                     ▼
+        ┌───────────────────────────────────────────────────────────────────────────────────┐
+        │                     Multi-Modal Decision & Fusion Engine                         │
+        │                       (Red / Amber / Green Traffic Light)                         │
+        └──────────────────────────────────────┬────────────────────────────────────────────┘
+                                               │
+                                               ▼
+                                ┌─────────────────────────────┐
+                                │ Actionable Senior Alerts &  │
+                                │   Safety Recommendations    │
+                                └─────────────────────────────┘
+```
 
-## 14. Project Structure
+### Pillar A: Voice Deepfake & Semantic Analysis
+- **Acoustic ML Pipeline**:
+  `Audio (WAV/MP3/FLAC/OGG) → 16 kHz Mono Resampling → 36 Acoustic Features → StandardScaler → RBF SVM → Real/Fake Probability`
+- **NLP ASR & Threat Detection** (`ml/nlp_analysis.py`):
+  Audio is transcribed using SpeechRecognition (`recognize_google` tuned to Indian English `en-IN`) and scanned for high-risk coercion categories:
+  - **Authority Impersonation**: Police, CBI, TRAI, RBI, Customs, Court, Inspector.
+  - **Coercion & Threats**: Arrest, disconnection, jail, frozen account, warrant, penalty.
+  - **Secrecy / Isolation**: "Do not tell anyone", "keep confidential", "stay alone".
+  - **Urgent Financial Action**: OTP, AnyDesk, QuickSupport, wire transfer, PIN.
+- **Fusion Decision**:
+  - `label == 'fake'` OR `semantic_risk == 'high'` ➔ **Red Alert** (Computer-generated voice or active extortion detected).
+  - `semantic_risk == 'medium'` ➔ **Amber Warning** (Suspicious urgency or action requested).
+  - Normal acoustic features and safe content ➔ **Green**.
+
+### Pillar B: Smishing / Text Scam Scanner (`ml/text_analysis.py`)
+Analyzes SMS and WhatsApp messages against high-frequency Indian scam patterns:
+- **Utility Cut-Off**: Fake electricity/power disconnections (e.g., Mahavitaran, BSNL bill overdue).
+- **KYC / PAN Suspension**: Threats of bank account freezing (SBI, HDFC, ICICI).
+- **Courier & Customs Extortion**: Fake parcel seizures (FedEx, India Post, customs duty).
+- **Lottery / Prize Fraud**: Unsolicited reward announcements.
+- **Family Emergency / Digital Arrest**: Bogus hospitalizations or fake police custody bails.
+
+### Pillar C: Malicious Link & Typosquatting Engine (`ml/link_analysis.py`)
+Inspects target domains and links for deceptive infrastructure:
+- **Brand Typosquatting**: Sequence matching and brand-in-subdomain spoofing targeting critical portals (`sbi.co.in`, `hdfcbank.com`, `incometax.gov.in`, `indiapost.gov.in`, `epfindia.gov.in`, `bsnl.co.in`, `mahadiscom.in`).
+- **URL Shorteners**: Masks hidden destinations (`bit.ly`, `tinyurl.com`, `t.co`, `cutt.ly`).
+- **Suspicious TLDs**: Detects extensions often weaponized by scammers (`.xyz`, `.top`, `.tk`, `.online`, `.site`, `.buzz`, etc.).
+- **IP Address Masquerading**: Blocks naked IP URLs used to evade DNS controls.
+
+---
+
+## 4. Acoustic Feature Engineering
+We extract exactly **36 acoustic features** from raw audio waveforms:
+- **MFCCs (26)**: 13 mean coefficients + 13 standard deviations (vocal tract spectral envelope).
+- **Spectral Centroid (2)**: Mean and standard deviation (perceived sound brightness and timbral mass).
+- **Spectral Bandwidth (2)**: Mean and standard deviation (frequency spread).
+- **Spectral Rolloff (2)**: Mean and standard deviation (energy cutoff at 85% spectral distribution).
+- **Zero-Crossing Rate (2)**: Mean and standard deviation (unvoiced/voiced noise frequency).
+- **RMS Energy (2)**: Mean and standard deviation (signal loudness and energy variations).
+
+All audio is normalized and resampled to 16 kHz mono. Clips under 0.5s are rejected to ensure extraction stability.
+
+---
+
+## 5. Dataset & Model Training
+- **Dataset**: DeepVoice dataset (`SpeechAntiSpoofingBenchmarks/DeepVoice`).
+- **Inspected Dataset**: 5,053 samples (628 REAL, 4,425 FAKE).
+- **Balanced Modeling Dataset**: 1,256 samples (628 REAL + 628 FAKE) to prevent class-imbalance bias.
+- **Model Comparison**:
+  | Model | Accuracy | F1 Score | ROC-AUC |
+  | :--- | :---: | :---: | :---: |
+  | Logistic Regression | 85.71% | 85.60% | 93.56% |
+  | Random Forest | 96.43% | 96.41% | 98.88% |
+  | **SVM (RBF Kernel)** | **98.41%** | **98.39%** | **99.27%** |
+
+- **Conversion-Aware Evaluation** (Zero speaker-conversion pair overlap between train & test):
+  - **SVM (RBF)**: Accuracy: **96.59%** | F1: **96.65%** | ROC-AUC: **99.31%**
+- **Artifacts**: Serialized model saved at `models/detector.pkl` with feature schema enforcement in `models/model_metadata.json`.
+
+---
+
+## 6. Web Application & Senior-Centric UI
+The Flask application provides an accessible, high-contrast user interface tailored for rapid comprehension:
+- **Multi-Tab Analyzer**: Direct access to Voice Call, Message, and Link testing.
+- **Plain-English Explanations**: Clear context explaining *why* a call or message is risky (e.g., *"Police never arrest or threaten over a phone call. Hang up."*).
+- **Emergency Action Buttons**: One-click quick actions on Red/Amber flags:
+  - 🛑 **HANG UP**: Prompt to immediately terminate the phone call.
+  - 👨‍👩‍👧 **CALL MY SON / FAMILY**: Immediate fallback to verify claims with trusted contacts.
+  - ❓ **Ask Family?**: Guided second-opinion prompt for ambiguous requests.
+- **Transcript & Tactic Badges**: Displays transcribed speech and identified manipulation tactics (e.g., *Authority*, *Urgency*, *Threat*, *IP Masking*).
+- **History Log**: Local SQLite persistence (`detections.db`) tracking all processed voice recordings.
+
+---
+
+## 7. Project Structure
 ```text
 voice-deepfake-detector/
-|-- data/
-|-- ml/
+|-- data/                         # Raw and processed acoustic datasets
+|-- ml/                           # Core ML, NLP, and threat detection modules
 |   |-- data_processing/
-|   |   |-- build_dataset.py
-|   |   |-- feature_extraction.py
-|   |   `-- inspect_dataset.py
+|   |   |-- build_dataset.py      # HuggingFace dataset processor
+|   |   |-- feature_extraction.py # 36-dim acoustic extractor (librosa/soundfile)
+|   |   `-- inspect_dataset.py    # Dataset exploration and balance checks
 |   |-- evaluation/
-|   |   |-- conversion_aware_evaluation.py
-|   |   `-- evaluate.py
-|   |-- train.py
-|   `-- train_final_model.py
+|   |   |-- conversion_aware_evaluation.py # Unseen speaker pair evaluation
+|   |   `-- evaluate.py           # Stratified model evaluation
+|   |-- link_analysis.py          # URL, typosquatting & TLD threat engine
+|   |-- nlp_analysis.py           # Speech recognition & semantic scam analysis
+|   |-- text_analysis.py          # Smishing, SMS & WhatsApp fraud parser
+|   |-- train.py                  # Model training and hyperparameter search
+|   `-- train_final_model.py      # Final RBF-SVM training & serialization
 |-- models/
-|   |-- detector.pkl
-|   `-- model_metadata.json
+|   |-- detector.pkl              # Production RBF-SVM model pipeline
+|   `-- model_metadata.json       # Feature ordering and metadata schema
 |-- notebooks/
-|   `-- 01_eda.ipynb
-|-- results/
-|-- static/
-|-- templates/
-|-- app.py
-|-- requirements.txt
-`-- README.md
+|   `-- 01_eda.ipynb              # Exploratory data analysis notebook
+|-- sample_audio/                 # Sample real and synthetic audio clips
+|-- static/                       # CSS stylesheets and interactive JavaScript
+|   |-- css/                      # Custom dark-theme styling
+|   `-- js/main.js                # Async AJAX handling, tabs & UI renderers
+|-- templates/                    # Jinja2 HTML templates
+|   |-- about.html                # Methodology and educational use cases
+|   |-- dashboard.html            # Core multi-pillar detection dashboard
+|   |-- history.html              # SQLite past detection logs
+|   `-- index.html                # Landing page
+|-- app.py                        # Flask server and API endpoints
+|-- test_app.py                   # Automated unit and integration test suite
+|-- requirements.txt              # Project dependencies
+`-- README.md                     # Comprehensive project documentation
 ```
 
-## 15. Results
-- **Official model evaluation:**
-  - Random stratified split: **98.41% accuracy**
-  - Conversion-aware evaluation: **96.59% accuracy**
-- **Deployment smoke test:**
-  - 5/6 valid dataset samples were correct = 83.3% *(Note: explicitly state this is NOT the official model accuracy and is only a small local integration test)*.
+---
 
-## 16. Limitations
-- The dataset is limited. The balanced modeling dataset consists of only 1,256 samples.
-- Dataset-specific artifacts may influence performance. Results should not be interpreted as a universal detection capability.
-- Very short audio clips below 0.5 seconds are rejected to ensure feature extraction stability.
-- The system uses handcrafted acoustic features rather than raw-audio deep learning.
-- New unseen voice-generation systems may behave differently.
+## 8. Installation & Setup
 
-## 17. Future Improvements
-- Larger and more diverse datasets
-- Additional handcrafted acoustic features
-- Hyperparameter tuning and Cross-validation
-- Calibration of confidence scores
-- Testing on recordings from different environments
-- Comparison with additional classical ML models
-- Better threshold analysis and robustness testing with noise/compression.
+### Prerequisites
+- Python 3.10 – 3.14
+- Active internet connection (required for initial ASR transcription via SpeechRecognition)
 
-## 18. Technology Stack
-Python, Flask, librosa, soundfile, NumPy, Pandas, Scikit-learn, Joblib, SQLite, HTML/CSS/JavaScript, Bootstrap.
+### Setup Steps
+1. **Clone the repository and enter directory**:
+   ```bash
+   git clone https://github.com/sampada-11/voice-deepfake-detector.git
+   cd voice-deepfake-detector
+   ```
 
-## 19. Academic Note
-This project demonstrates end-to-end applied machine learning, including data preprocessing, feature engineering, exploratory data analysis (EDA), classification, model comparison, evaluation metrics, train/test splitting, generalization testing, model serialization, and deployment through a Flask web application.
+2. **Create and activate a virtual environment**:
+   - On Windows (PowerShell):
+     ```powershell
+     python -m venv .venv
+     .\.venv\Scripts\activate
+     ```
+   - On Linux/macOS:
+     ```bash
+     python3 -m venv .venv
+     source .venv/bin/activate
+     ```
+
+3. **Install dependencies**:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Verify installation by running the test suite**:
+   ```bash
+   python test_app.py
+   ```
+   *(All 13 automated tests should pass)*
+
+5. **Start the application**:
+   ```bash
+   python app.py
+   ```
+
+6. **Open in browser**:
+   Navigate to [http://127.0.0.1:5000](http://127.0.0.1:5000)
+
+---
+
+## 9. API Endpoints
+
+| Method | Endpoint | Description | Request Payload | Response |
+| :--- | :--- | :--- | :--- | :--- |
+| `POST` | `/analyze` | Upload audio for deepfake + semantic check | `multipart/form-data` (`audio` file) | `{ result, confidence, verdict, reason, transcript, tactics }` |
+| `POST` | `/analyze_text` | Scan SMS/WhatsApp text for smishing | `application/json` (`{"text": "..."}`) | `{ verdict, reason, category, tactics, threat_score }` |
+| `POST` | `/analyze_link` | Inspect URL for spoofing & shorteners | `application/json` (`{"url": "..."}`) | `{ verdict, reason, domain, tactics }` |
+| `GET` | `/history` | View previous audio detection records | None | Rendered HTML history table |
+
+---
+
+## 10. Technology Stack
+- **Backend & API**: Python 3, Flask, Werkzeug, SQLite
+- **Audio Processing**: librosa, soundfile
+- **Machine Learning**: Scikit-learn (SVM, StandardScaler), NumPy, Pandas, Joblib
+- **Speech & NLP**: SpeechRecognition (Google ASR API), Regular Expressions
+- **Frontend**: HTML5, Vanilla JavaScript (ES6+), Bootstrap 5, FontAwesome
+
+---
+
+## 11. Limitations & Future Scope
+- **Audio Constraints**: Minimum 0.5s audio length required. Extreme background noise or music can affect acoustic feature extraction and transcription.
+- **ASR Latency**: Cloud ASR depends on internet connectivity; local offline STT (such as Whisper or Vosk) can be integrated in future revisions.
+- **Zero-Day Generators**: Advanced vocoders and neural speech synthesizers with unseen acoustic artifacts may require continuous retraining with expanded datasets.
+- **Future Improvements**:
+  - Offline local Whisper integration for end-to-end air-gapped speech recognition.
+  - Integration with crowdsourced spam databases (e.g., Chakshu / National Cyber Crime Reporting Portal).
+  - Browser extension and Android accessibility service for real-time call warning overlays.

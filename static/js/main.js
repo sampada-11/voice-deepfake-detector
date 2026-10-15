@@ -106,70 +106,206 @@ async function analyzeAudio() {
   }
 }
 
+async function analyzeTextMessage() {
+  const textInput = document.getElementById('messageText').value.trim();
+  if (!textInput) {
+    showError('Please enter a message to analyze.');
+    return;
+  }
+
+  // Show loading state
+  document.getElementById('loadingCard').classList.remove('d-none');
+  document.getElementById('resultCard').classList.add('d-none');
+  document.getElementById('loadingText').textContent = 'Analyzing message for scam patterns...';
+  
+  const analyzeBtn = document.getElementById('analyzeTextBtn');
+  analyzeBtn.disabled = true;
+  analyzeBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Analyzing...';
+
+  try {
+    const response = await fetch('/analyze_text', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ text: textInput })
+    });
+
+    const data = await response.json();
+
+    // Hide loading
+    document.getElementById('loadingCard').classList.add('d-none');
+    document.getElementById('loadingText').textContent = 'Extracting acoustic features...';
+
+    if (data.error) {
+      showError(data.error);
+      return;
+    }
+
+    // Set a flag to let showResult know this is a text analysis result
+    data.isTextAnalysis = true;
+    data.originalText = textInput;
+    showResult(data);
+
+  } catch (err) {
+    document.getElementById('loadingCard').classList.add('d-none');
+    showError('Connection error. The backend is unreachable.');
+  } finally {
+    analyzeBtn.disabled = false;
+    analyzeBtn.innerHTML = '<i class="fas fa-search me-2"></i>Analyze Message';
+  }
+}
+
+async function analyzeLink() {
+  const urlInput = document.getElementById('linkUrl').value.trim();
+  if (!urlInput) {
+    showError('Please enter a URL to analyze.');
+    return;
+  }
+
+  // Show loading state
+  document.getElementById('loadingCard').classList.remove('d-none');
+  document.getElementById('resultCard').classList.add('d-none');
+  document.getElementById('loadingText').textContent = 'Analyzing link for phishing and typosquatting...';
+  
+  const analyzeBtn = document.getElementById('analyzeLinkBtn');
+  analyzeBtn.disabled = true;
+  analyzeBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Analyzing...';
+
+  try {
+    const response = await fetch('/analyze_link', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ url: urlInput })
+    });
+
+    const data = await response.json();
+
+    // Hide loading
+    document.getElementById('loadingCard').classList.add('d-none');
+    document.getElementById('loadingText').textContent = 'Extracting acoustic features...';
+
+    if (data.error) {
+      showError(data.error);
+      return;
+    }
+
+    data.isLinkAnalysis = true;
+    data.originalUrl = urlInput;
+    showResult(data);
+
+  } catch (err) {
+    document.getElementById('loadingCard').classList.add('d-none');
+    showError('Connection error. The backend is unreachable.');
+  } finally {
+    analyzeBtn.disabled = false;
+    analyzeBtn.innerHTML = '<i class="fas fa-search me-2"></i>Analyze Link';
+  }
+}
+
 // ── Show Result ───────────────────────────────────────────────
 function showResult(data) {
-  const isFake    = data.result === 'fake';
-  const cardClass = isFake ? 'result-fake' : 'result-real';
-  const icon      = isFake ? 'fa-shield-halved' : 'fa-check-circle';
-  const label     = isFake ? 'Potential Deepfake' : 'Genuine Voice';
-  const status    = isFake ? 'FAKE' : 'REAL';
-  const color     = isFake ? 'var(--vg-red)' : 'var(--vg-green)';
-  const barClass  = isFake ? 'confidence-fill-fake' : 'confidence-fill-real';
+  let verdictColor, verdictLabel, verdictIcon, bgClass;
+  
+  if (data.verdict === 'Red') {
+    verdictColor = 'var(--vg-red, #ff4c4c)';
+    verdictLabel = 'STOP: SCAM LIKELY';
+    verdictIcon = 'fa-hand-paper'; // Octagon/hand
+    bgClass = 'result-fake'; // Assuming existing css
+  } else if (data.verdict === 'Amber') {
+    verdictColor = 'var(--vg-amber, #ffc107)';
+    verdictLabel = 'CAREFUL';
+    verdictIcon = 'fa-exclamation-triangle';
+    bgClass = 'bg-warning text-dark bg-opacity-25 border border-warning';
+  } else {
+    verdictColor = 'var(--vg-green, #00e676)';
+    verdictLabel = 'SAFE';
+    verdictIcon = 'fa-check-circle';
+    bgClass = 'result-real';
+  }
 
-  document.getElementById('resultBody').innerHTML = `
-    <div class="p-4 rounded ${cardClass} text-center">
-      <div class="result-icon">
-        <i class="fas ${icon}"></i>
-      </div>
-      <h3 class="fw-bold mb-1" style="color: ${color}; letter-spacing: -0.02em;">
-        ${label}
-      </h3>
-      <h2 class="fw-bold text-white mb-4">${status}</h2>
-      
+  const tacticsHtml = data.tactics && data.tactics.length > 0 
+    ? `<div class="mt-2 text-warning"><small><i class="fas fa-tag"></i> Detected tactics: ${data.tactics.join(', ')}</small></div>` 
+    : '';
+
+  const filenameHtml = data.filename ? `
       <p class="text-muted small mb-4">
         <i class="fas fa-file-audio me-2 opacity-50"></i>${data.filename}
       </p>
+  ` : '';
 
+  let detailsHtml = '';
+  if (data.isLinkAnalysis) {
+      detailsHtml = `
       <div class="row justify-content-center mb-4">
-        <div class="col-md-8 text-start">
-          <div class="d-flex justify-content-between mb-2">
-            <span class="text-white fw-medium">Confidence Score</span>
-            <span class="fw-bold" style="color: ${color};">${data.confidence}%</span>
-          </div>
-          <div class="confidence-bar">
-            <div class="${barClass}" style="width: ${data.confidence}%; height: 100%; transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);"></div>
+        <div class="col-md-10 text-start">
+          <div class="bg-dark bg-opacity-50 p-3 rounded border border-secondary border-opacity-25">
+              <h6 class="text-white-50 mb-1">Target Domain:</h6>
+              <div class="fst-italic text-light" style="font-size: 0.9rem;">
+                <i class="fas fa-globe me-2"></i>${data.domain || data.originalUrl}
+              </div>
+              ${tacticsHtml}
           </div>
         </div>
       </div>
+    `;
+  } else if (data.isTextAnalysis) {
+      detailsHtml = `
+      <div class="row justify-content-center mb-4">
+        <div class="col-md-10 text-start">
+          <div class="bg-dark bg-opacity-50 p-3 rounded border border-secondary border-opacity-25">
+              <h6 class="text-white-50 mb-1">Original Message:</h6>
+              <div class="fst-italic text-light" style="font-size: 0.9rem;">
+                "${data.originalText}"
+              </div>
+              ${tacticsHtml}
+          </div>
+        </div>
+      </div>
+    `;
+  } else {
+      detailsHtml = `
+      <div class="row justify-content-center mb-4">
+        <div class="col-md-10 text-start">
+          <div class="bg-dark bg-opacity-50 p-3 rounded border border-secondary border-opacity-25">
+              <h6 class="text-white-50 mb-2">Voice Deepfake Score: <span class="text-white">${data.confidence}% ${data.result.toUpperCase()}</span></h6>
+              <h6 class="text-white-50 mb-1">Transcript (ASR):</h6>
+              <div class="fst-italic text-light" style="font-size: 0.9rem;">
+                "${data.transcript || 'No speech detected.'}"
+              </div>
+              ${tacticsHtml}
+          </div>
+        </div>
+      </div>
+    `;
+  }
 
-      <div class="row mt-4 g-3 justify-content-center">
-        <div class="col-md-4 col-6">
-          <div class="bg-dark bg-opacity-25 border border-secondary border-opacity-25 rounded p-3">
-            <small class="text-muted d-block mb-1">Audio Duration</small>
-            <span class="fw-bold text-white fs-5">${data.duration} sec</span>
-          </div>
-        </div>
-        <div class="col-md-4 col-6">
-          <div class="bg-dark bg-opacity-25 border border-secondary border-opacity-25 rounded p-3">
-            <small class="text-muted d-block mb-1">Classifier</small>
-            <span class="fw-bold text-white fs-5">RBF SVM</span>
-          </div>
-        </div>
-        <div class="col-md-4 col-12">
-          <div class="bg-dark bg-opacity-25 border border-secondary border-opacity-25 rounded p-3">
-            <small class="text-muted d-block mb-1">Features Extracted</small>
-            <span class="fw-bold text-white fs-5">36</span>
-          </div>
-        </div>
+
+  document.getElementById('resultBody').innerHTML = `
+    <div class="p-4 rounded ${bgClass} text-center">
+      <div class="result-icon mb-3">
+        <i class="fas ${verdictIcon}" style="font-size: 4rem; color: ${verdictColor};"></i>
+      </div>
+      <h2 class="fw-bold mb-2" style="color: ${verdictColor}; letter-spacing: -0.02em;">
+        ${verdictLabel}
+      </h2>
+      <h4 class="fw-bold text-white mb-4">${data.reason}</h4>
+      
+      ${filenameHtml}
+      ${detailsHtml}
+
+
+      <div class="mt-4 d-flex justify-content-center flex-wrap gap-3">
+        ${data.verdict === 'Red' ? '<button class="btn btn-danger btn-lg px-4 fw-bold" style="background-color: #dc3545;"><i class="fas fa-phone-slash me-2"></i>HANG UP</button> <button class="btn btn-warning btn-lg px-4 fw-bold text-dark"><i class="fas fa-user-friends me-2"></i>CALL MY SON</button>' : ''}
+        ${data.verdict === 'Amber' ? '<button class="btn btn-warning btn-lg px-4 fw-bold text-dark"><i class="fas fa-question-circle me-2"></i>Ask Family?</button>' : ''}
       </div>
 
       <div class="mt-5 d-flex justify-content-center gap-3">
         <button onclick="resetForm(event)" class="btn btn-outline-light">
-          <i class="fas fa-undo me-2"></i>Analyze Another File
+          <i class="fas fa-undo me-2"></i>Check Another
         </button>
-        <a href="/history" class="btn btn-primary">
-          View History <i class="fas fa-arrow-right ms-2"></i>
-        </a>
       </div>
     </div>
   `;

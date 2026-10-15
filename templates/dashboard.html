@@ -36,12 +36,35 @@
       <div class="col-lg-8">
         
         <div class="text-center mb-5">
-          <h1 class="display-6 fw-bold text-white mb-3">Live Voice Analysis</h1>
-          <p class="lead text-muted">Upload an audio file and let the classical ML pipeline analyze its acoustic characteristics.</p>
+          <h1 class="display-6 fw-bold text-white mb-3">Is This Scam?</h1>
+          <p class="lead text-muted">Protecting seniors from voice cloning and SMS scams.</p>
         </div>
+
+        <!-- Nav tabs -->
+        <ul class="nav nav-pills nav-fill mb-4" id="analysisTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active fw-bold py-3" id="audio-tab" data-bs-toggle="pill" data-bs-target="#audio" type="button" role="tab" style="border: 1px solid #495057;">
+              <i class="fas fa-phone-alt me-2"></i>Voice Call Check
+            </button>
+          </li>
+          <li class="nav-item ms-2" role="presentation">
+            <button class="nav-link fw-bold py-3" id="text-tab" data-bs-toggle="pill" data-bs-target="#text" type="button" role="tab" style="border: 1px solid #495057;">
+              <i class="fas fa-comment-dots me-2"></i>Message Check
+            </button>
+          </li>
+          <li class="nav-item ms-2" role="presentation">
+            <button class="nav-link fw-bold py-3" id="link-tab" data-bs-toggle="pill" data-bs-target="#link" type="button" role="tab" style="border: 1px solid #495057;">
+              <i class="fas fa-link me-2"></i>Link Check
+            </button>
+          </li>
+        </ul>
 
         <div class="vg-card p-4 p-md-5">
           
+          <div class="tab-content" id="analysisTabsContent">
+            <!-- AUDIO TAB -->
+            <div class="tab-pane fade show active" id="audio" role="tabpanel">
+
           <!-- UPLOAD FORM -->
           <form id="uploadForm">
             <!-- Hidden Input -->
@@ -78,6 +101,35 @@
               <i class="fas fa-search me-2"></i>Analyze Audio
             </button>
           </form>
+          </div>
+          
+          <!-- TEXT TAB -->
+          <div class="tab-pane fade" id="text" role="tabpanel">
+            <form id="textForm">
+              <div class="mb-4">
+                <label for="messageText" class="form-label text-white fw-bold fs-5">Paste SMS or WhatsApp Message:</label>
+                <textarea class="form-control bg-dark text-light border-secondary p-3 fs-5" id="messageText" rows="5" placeholder="e.g., Dear customer, your electricity will be disconnected tonight. Pay bill here..."></textarea>
+              </div>
+              <button type="button" id="analyzeTextBtn" class="btn btn-primary btn-lg w-100 py-3 fw-bold fs-5" onclick="analyzeTextMessage()">
+                <i class="fas fa-search me-2"></i>Analyze Message
+              </button>
+            </form>
+          </div>
+          
+          <!-- LINK TAB -->
+          <div class="tab-pane fade" id="link" role="tabpanel">
+            <form id="linkForm">
+              <div class="mb-4">
+                <label for="linkUrl" class="form-label text-white fw-bold fs-5">Paste suspicious URL or Website Link:</label>
+                <input type="text" class="form-control bg-dark text-light border-secondary p-3 fs-5" id="linkUrl" placeholder="e.g., https://sbi.update-kyc.com/login">
+              </div>
+              <button type="button" id="analyzeLinkBtn" class="btn btn-primary btn-lg w-100 py-3 fw-bold fs-5" onclick="analyzeLink()">
+                <i class="fas fa-search me-2"></i>Analyze Link
+              </button>
+            </form>
+          </div>
+        </div>
+
 
           <!-- LOADING STATE -->
           <div id="loadingCard" class="d-none text-center py-5 mt-3">

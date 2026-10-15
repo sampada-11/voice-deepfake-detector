@@ -165,6 +165,24 @@ def analyze():
         label = "fake" if prediction == 1 else "real"
         confidence = round(prob * 100, 2)
 
+        # ── NLP Semantic Analysis 
+        from ml.nlp_analysis import transcribe_and_analyze
+        nlp_result = transcribe_and_analyze(filepath)
+        
+        # ── Fusion Rule (Pillar A) 
+        if label == "fake":
+            verdict = "Red"
+            reason = nlp_result["reason"] if nlp_result["reason"] else "This voice sounds computer-made. Call your family."
+        elif nlp_result["semantic_risk"] == "high":
+            verdict = "Red"
+            reason = nlp_result["reason"]
+        elif nlp_result["semantic_risk"] == "medium":
+            verdict = "Amber"
+            reason = nlp_result["reason"]
+        else:
+            verdict = "Green"
+            reason = "Safe"
+
         # ── Save to Database 
         save_result(filename, label, confidence)
 
@@ -175,7 +193,11 @@ def analyze():
             'result':     label,
             'confidence': confidence,
             'filename':   filename,
-            'duration':   duration
+            'duration':   duration,
+            'verdict':    verdict,
+            'reason':     reason,
+            'transcript': nlp_result['transcript'],
+            'tactics':    nlp_result['tactics']
         })
 
     except Exception as e:
@@ -187,9 +209,36 @@ def analyze():
                 pass
         return jsonify({'error': str(e)}), 500
 
+@app.route('/analyze_text', methods=['POST'])
+def analyze_text():
+    """Receives text (SMS/WhatsApp) and returns smishing classification result"""
+    data = request.get_json()
+    if not data or 'text' not in data:
+        return jsonify({'error': 'No text provided'}), 400
+        
+    text_content = data['text']
+    
+    from ml.text_analysis import analyze_text_message
+    result = analyze_text_message(text_content)
+    
+    return jsonify(result)
+
+@app.route('/analyze_link', methods=['POST'])
+def analyze_link_route():
+    """Receives a URL and returns link classification result"""
+    data = request.get_json()
+    if not data or 'url' not in data:
+        return jsonify({'error': 'No URL provided'}), 400
+        
+    url_content = data['url']
+    
+    from ml.link_analysis import analyze_link
+    result = analyze_link(url_content)
+    
+    return jsonify(result)
 
 # ── Start the App 
 if __name__ == '__main__':
     os.makedirs('uploads', exist_ok=True)
     init_db()
-    app.run(debug=True)
+    app.run(debug=False, host='127.0.0.1', port=5000)

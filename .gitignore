@@ -1,6 +1,7 @@
 # ── Python ───────────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
+*$py.class
 *.pyo
 *.pyd
 *.so
@@ -10,34 +11,96 @@ venv/
 .venv/
 env/
 .env/
+ENV/
+env.bak/
+venv.bak/
 
 # ── Environment variables ─────────────────────────────────────────
 .env
 .env.*
+.env.local
+!.env.example
+!.env.template
 
-# ── Flask runtime artefacts ───────────────────────────────────────
-uploads/
-detections.db
+# ── Flask runtime artefacts & SQLite ──────────────────────────────
+uploads/*
+!uploads/.gitkeep
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# ── Testing & Coverage ────────────────────────────────────────────
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+
+# ── Build & Distribution ──────────────────────────────────────────
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+
+# ── Logs & Temporary files ────────────────────────────────────────
+*.log
+*.tmp
+*.temp
 
 # ── ML model artefacts (serialised — must be generated locally) ───
 models/*.pkl
 !models/detector.pkl
 models/*.joblib
 models/*.model
+ml/models/*.pkl
+ml/models/*.joblib
+ml/models/*.model
+*.pt
+*.pth
+*.onnx
+*.h5
+*.keras
 
 # ── Dataset (never commit raw audio or feature CSVs) ─────────────
 data/real/
 data/fake/
 data/*.csv
+data/**/*.csv
 data/*.npy
+data/**/*.npy
 data/*.npz
+data/**/*.npz
+data/**/*.wav
+data/**/*.mp3
+data/**/*.flac
+data/**/*.ogg
+data/**/*.m4a
+!data/.gitkeep
+!data/dataset_metadata.json
 
 # ── Jupyter Notebooks ─────────────────────────────────────────────
 .ipynb_checkpoints/
-*/.ipynb_checkpoints/
+**/.ipynb_checkpoints/
 
 # ── IDE / OS artefacts ────────────────────────────────────────────
 .idea/
 .vscode/
+*.swp
+*.swo
+*~
 *.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
 Thumbs.db
+desktop.ini
+
