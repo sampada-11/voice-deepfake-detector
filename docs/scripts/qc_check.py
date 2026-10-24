@@ -1,7 +1,7 @@
 """
 qc_check.py
 ===========
-Automated Quality Control for the Voice Deepfake Detector documentation package.
+Automated Quality Control for the ScamShield documentation package.
 Verifies file presence, paragraph/heading counts, factual consistency, and figure embedding.
 """
 import os
@@ -54,7 +54,7 @@ PROHIBITED_IN_CURRENT = ["torch", "torchaudio", "PyTorch",
 MAX_IMG_INCHES = 6.5
 
 print("=" * 70)
-print("VOICE DEEPFAKE DETECTOR — DOCUMENTATION QC REPORT")
+print("SCAMSHIELD — DOCUMENTATION QC REPORT")
 print("=" * 70)
 
 all_pass = True

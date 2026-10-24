@@ -1,7 +1,7 @@
 """
 generate_diagrams.py
 ====================
-Generates 10 professional matplotlib-based diagrams for the Voice Deepfake Detector project.
+Generates 10 professional matplotlib-based diagrams for the ScamShield project.
 All diagrams are exported as high-resolution PNG files (200 DPI) into docs/figures/.
 """
 import os
@@ -64,7 +64,7 @@ def diagram_system_architecture():
     fig.patch.set_facecolor(BG_COLOR)
     ax.set_facecolor(BG_COLOR)
 
-    ax.text(4, 10.5, "Voice Deepfake Detector\nSystem Architecture",
+    ax.text(4, 10.5, "ScamShield\nSystem Architecture",
             ha='center', va='center', fontsize=13, fontweight='bold',
             fontfamily=FONT_FAMILY, color='#1a1a1a')
 
@@ -101,7 +101,7 @@ def diagram_ml_pipeline():
     ax.axis('off')
     fig.patch.set_facecolor(BG_COLOR)
 
-    ax.text(6.5, 4.6, "Machine Learning Pipeline – Voice Deepfake Detector",
+    ax.text(6.5, 4.6, "Machine Learning Pipeline – ScamShield",
             ha='center', va='center', fontsize=12, fontweight='bold',
             fontfamily=FONT_FAMILY, color='#1a1a1a')
 

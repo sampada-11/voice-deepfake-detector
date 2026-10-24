@@ -24,7 +24,7 @@ def build():
     # ═══════════════════════════════════════════════════════════════════
     add_cover_page(
         doc,
-        title="Voice Deepfake Detector",
+        title="ScamShield",
         subtitle="Detection of AI-Generated Voice Using Acoustic Features\nand Classical Machine Learning",
         department="Department of Artificial Intelligence and Data Science",
         university="[UNIVERSITY NAME]",
@@ -39,7 +39,7 @@ def build():
     # CERTIFICATE
     # ═══════════════════════════════════════════════════════════════════
     add_chapter_heading(doc, "CERTIFICATE")
-    add_body(doc, "This is to certify that the project work entitled \"Voice Deepfake Detector\" submitted by [STUDENT NAME] (Roll No: [ROLL NUMBER]) in partial fulfillment of the requirements for the award of the Degree of Bachelor of Technology in Artificial Intelligence and Data Science is a record of bonafide work carried out by the student under my supervision and guidance.")
+    add_body(doc, "This is to certify that the project work entitled \"ScamShield\" submitted by [STUDENT NAME] (Roll No: [ROLL NUMBER]) in partial fulfillment of the requirements for the award of the Degree of Bachelor of Technology in Artificial Intelligence and Data Science is a record of bonafide work carried out by the student under my supervision and guidance.")
     add_body(doc, "The project work has been conducted during the academic year [ACADEMIC YEAR] and the results embodied in this project report have not been submitted to any other university or institute for the award of any degree or diploma.")
     for _ in range(3):
         doc.add_paragraph()
@@ -53,7 +53,7 @@ def build():
     # DECLARATION
     # ═══════════════════════════════════════════════════════════════════
     add_chapter_heading(doc, "DECLARATION")
-    add_body(doc, "I, [STUDENT NAME], Roll Number [ROLL NUMBER], student of Bachelor of Technology in Artificial Intelligence and Data Science at [COLLEGE NAME], [UNIVERSITY NAME], hereby declare that the project report entitled \"Voice Deepfake Detector\" submitted in partial fulfillment of the requirements for the award of the degree of Bachelor of Technology is a genuine and original piece of work carried out by me.")
+    add_body(doc, "I, [STUDENT NAME], Roll Number [ROLL NUMBER], student of Bachelor of Technology in Artificial Intelligence and Data Science at [COLLEGE NAME], [UNIVERSITY NAME], hereby declare that the project report entitled \"ScamShield\" submitted in partial fulfillment of the requirements for the award of the degree of Bachelor of Technology is a genuine and original piece of work carried out by me.")
     add_body(doc, "I declare that:")
     add_bullet(doc, "The work presented in this report is my own and has been completed under the supervision of [GUIDE NAME].")
     add_bullet(doc, "The project has not been submitted elsewhere, in whole or in part, for the award of any degree or diploma.")
@@ -113,7 +113,7 @@ def build():
     # LIST OF FIGURES
     add_chapter_heading(doc, "LIST OF FIGURES")
     lof = [
-        ("Figure 1.1", "Overall System Architecture — Voice Deepfake Detector"),
+        ("Figure 1.1", "Overall System Architecture — ScamShield"),
         ("Figure 3.1", "Dataset Construction Flow — Balancing the DeepVoice Dataset"),
         ("Figure 4.1", "Audio Duration Distribution — REAL vs FAKE Classes"),
         ("Figure 4.2", "Class Distribution of the Balanced Modeling Dataset"),
@@ -262,7 +262,7 @@ def build():
     add_page_break(doc)
 
     add_figure(doc, f"{FIG}/01_system_architecture.png",
-               "Figure 1.1 — Overall System Architecture of the Voice Deepfake Detector", 5.0)
+               "Figure 1.1 — Overall System Architecture of ScamShield", 5.0)
     add_page_break(doc)
 
     # ═══════════════════════════════════════════════════════════════════
@@ -709,7 +709,7 @@ def build():
     add_chapter_heading(doc, "CHAPTER 11\nSYSTEM DESIGN")
 
     add_section(doc, "11.1 Overall System Architecture")
-    add_body(doc, "The Voice Deepfake Detector system is organized into three principal layers: the presentation layer (browser-side HTML/CSS/JavaScript frontend), the application layer (Flask Python backend), and the data layer (SQLite database and serialized model file). The frontend communicates with the backend exclusively through HTTP, using a form-based file upload to POST /analyze and receiving JSON responses. The backend loads the ML model once at startup and handles all audio processing, feature extraction, prediction, and database logging.")
+    add_body(doc, "The ScamShield system is organized into three principal layers: the presentation layer (browser-side HTML/CSS/JavaScript frontend), the application layer (Flask Python backend), and the data layer (SQLite database and serialized model file). The frontend communicates with the backend exclusively through HTTP, using a form-based file upload to POST /analyze and receiving JSON responses. The backend loads the ML model once at startup and handles all audio processing, feature extraction, prediction, and database logging.")
 
     add_section(doc, "11.2 Backend Architecture")
     add_body(doc, "The Flask application is defined in app.py. On startup, the application: (1) loads the serialized classifier from models/detector.pkl using joblib.load(), (2) loads the feature metadata from models/model_metadata.json to obtain the ordered feature name list, (3) creates the uploads/ directory for temporary file storage, and (4) initializes the SQLite database by calling init_db(), which executes CREATE TABLE IF NOT EXISTS detections. The model and feature names are stored as module-level variables (classifier, feature_names), making them available to all request handlers without reloading.")
@@ -944,7 +944,7 @@ def build():
 
     add_chapter_heading(doc, "APPENDIX C\nPROJECT STRUCTURE")
     structure = """
-voice-deepfake-detector/
+scamshield/
 ├── app.py                          Flask application (inference pipeline)
 ├── requirements.txt                Python dependencies
 ├── README.md                       Project README

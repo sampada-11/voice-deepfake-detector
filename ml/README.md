@@ -1,8 +1,8 @@
-# Detection of AI-Generated Voice Using Acoustic Features and Classical Machine Learning
+# ScamShield: Voice Deepfake Detection Using Acoustic Features and Classical Machine Learning
 
 ## Project Scope
 
-This project builds a voice deepfake detector using **handcrafted acoustic features** and
+This module of ScamShield builds a voice deepfake detector using **handcrafted acoustic features** and
 **classical machine learning classifiers** — no deep learning, no neural networks, no
 pretrained transformer models.
 
@@ -117,7 +117,7 @@ Audio file  (.wav / .mp3 / .ogg / .flac)
 ## Directory Structure
 
 ```
-voice-deepfake-detector/
+scamshield/
 │
 ├── app.py                          Flask web application
 ├── requirements.txt                Python dependencies

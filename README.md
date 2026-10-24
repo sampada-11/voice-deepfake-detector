@@ -1,7 +1,7 @@
-# Voice Deepfake & Scam Defense System ("Is This Scam?")
+# ScamShield: Voice Deepfake & Scam Defense System
 
 ## 1. Project Overview
-This project is an AI-powered scam defense and voice deepfake detection platform designed to protect users—especially seniors and vulnerable individuals—against modern social engineering attacks, digital arrest scams, AI voice cloning, and smishing/phishing threats.
+**ScamShield** is an AI-powered scam defense and voice deepfake detection platform designed to protect users—especially seniors and vulnerable individuals—against modern social engineering attacks, digital arrest scams, AI voice cloning, and smishing/phishing threats.
 
 Originally conceived as a classical ML acoustic voice deepfake detector, the system has expanded into a **multi-pillar defense architecture**:
 1. **Voice Call Check**: Handcrafted acoustic feature extraction combined with an RBF-SVM classifier + automated speech recognition (ASR) semantic threat analysis.
@@ -130,7 +130,7 @@ The Flask application provides an accessible, high-contrast user interface tailo
 
 ## 7. Project Structure
 ```text
-voice-deepfake-detector/
+scamshield/
 |-- data/                         # Raw and processed acoustic datasets
 |-- ml/                           # Core ML, NLP, and threat detection modules
 |   |-- data_processing/

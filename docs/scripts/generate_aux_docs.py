@@ -20,7 +20,7 @@ RES = "results"
 # ═══════════════════════════════════════════════════════════════════════════════
 def build_system_design():
     doc = new_doc()
-    add_chapter_heading(doc, "Voice Deepfake Detector\nSystem Design and Architecture")
+    add_chapter_heading(doc, "ScamShield\nSystem Design and Architecture")
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     run = p.add_run("B.Tech Final Year Project — Artificial Intelligence and Data Science\n[COLLEGE NAME] | [DEPARTMENT] | [ACADEMIC YEAR]")
@@ -29,10 +29,10 @@ def build_system_design():
 
     add_chapter_heading(doc, "CHAPTER 1\nSYSTEM OVERVIEW")
     add_section(doc, "1.1 Purpose of this Document")
-    add_body(doc, "This document provides a detailed technical description of the system architecture, component design, data flow, and design decisions for the Voice Deepfake Detector project. It is intended to serve as a complete reference for understanding the system's structure, the rationale behind key design choices, and the interactions between its components.")
+    add_body(doc, "This document provides a detailed technical description of the system architecture, component design, data flow, and design decisions for the ScamShield project. It is intended to serve as a complete reference for understanding the system's structure, the rationale behind key design choices, and the interactions between its components.")
 
     add_section(doc, "1.2 System Goals")
-    add_body(doc, "The Voice Deepfake Detector system has three primary goals. First, it must correctly classify audio recordings as REAL or FAKE with high accuracy using a pre-trained classical machine learning model. Second, it must be deployable as a lightweight web application accessible through a standard web browser without requiring specialized client hardware or software. Third, it must provide transparent, auditable detection history through a persistent database and a user-accessible history interface.")
+    add_body(doc, "The ScamShield system has three primary goals. First, it must correctly classify audio recordings as REAL or FAKE with high accuracy using a pre-trained classical machine learning model. Second, it must be deployable as a lightweight web application accessible through a standard web browser without requiring specialized client hardware or software. Third, it must provide transparent, auditable detection history through a persistent database and a user-accessible history interface.")
 
     add_section(doc, "1.3 System Architecture Overview")
     add_body(doc, "The system follows a classic three-tier architecture: a presentation tier (HTML/CSS/JavaScript frontend), an application tier (Flask Python backend handling business logic and ML inference), and a data tier (SQLite database for detection logging and serialized model files). Communication between the presentation and application tiers occurs via HTTP using form-based file uploads and JSON responses.")
@@ -111,7 +111,7 @@ def build_system_design():
 # ═══════════════════════════════════════════════════════════════════════════════
 def build_ml_methodology():
     doc = new_doc()
-    add_chapter_heading(doc, "Voice Deepfake Detector\nMachine Learning Methodology")
+    add_chapter_heading(doc, "ScamShield\nMachine Learning Methodology")
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     run = p.add_run("B.Tech Final Year Project — Artificial Intelligence and Data Science\n[COLLEGE NAME] | [ACADEMIC YEAR]")
@@ -120,7 +120,7 @@ def build_ml_methodology():
 
     add_chapter_heading(doc, "CHAPTER 1\nMETHODOLOGY OVERVIEW")
     add_section(doc, "1.1 Purpose")
-    add_body(doc, "This document provides a comprehensive description of the machine learning methodology used in the Voice Deepfake Detector project. It covers the complete pipeline from raw audio data to a deployed classification model, including dataset construction, acoustic feature engineering, model selection, training, and a rigorous two-phase evaluation framework.")
+    add_body(doc, "This document provides a comprehensive description of the machine learning methodology used in the ScamShield project. It covers the complete pipeline from raw audio data to a deployed classification model, including dataset construction, acoustic feature engineering, model selection, training, and a rigorous two-phase evaluation framework.")
 
     add_section(doc, "1.2 Pipeline Summary")
     add_figure(doc, f"{FIG}/02_ml_pipeline.png",
@@ -227,7 +227,7 @@ def build_ml_methodology():
 # ═══════════════════════════════════════════════════════════════════════════════
 def build_testing_report():
     doc = new_doc()
-    add_chapter_heading(doc, "Voice Deepfake Detector\nTesting and Validation Report")
+    add_chapter_heading(doc, "ScamShield\nTesting and Validation Report")
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     run = p.add_run("B.Tech Final Year Project — Artificial Intelligence and Data Science\n[COLLEGE NAME] | [ACADEMIC YEAR]")
@@ -236,7 +236,7 @@ def build_testing_report():
 
     add_chapter_heading(doc, "CHAPTER 1\nTEST STRATEGY AND OBJECTIVES")
     add_section(doc, "1.1 Overview")
-    add_body(doc, "This document describes the testing and validation strategy applied to the Voice Deepfake Detector project. Testing was conducted at three levels: component-level validation (feature extraction and model artifacts), integration testing (Flask API and database), and deployment validation (end-to-end smoke test with genuine labeled samples). The goals are to confirm that all components function correctly individually and as an integrated system, and to verify that the system's behaviour matches the expected behaviour documented in the project specification.")
+    add_body(doc, "This document describes the testing and validation strategy applied to the ScamShield project. Testing was conducted at three levels: component-level validation (feature extraction and model artifacts), integration testing (Flask API and database), and deployment validation (end-to-end smoke test with genuine labeled samples). The goals are to confirm that all components function correctly individually and as an integrated system, and to verify that the system's behaviour matches the expected behaviour documented in the project specification.")
 
     add_section(doc, "1.2 Key Distinctions")
     add_body(doc, "A critical distinction must be maintained throughout this testing report. The official model accuracy of 98.41% (random split) and 96.59% (conversion-aware) was established through rigorous evaluation on a held-out test set of 252 samples during the ML evaluation phase. The deployment smoke test described in Chapter 4 of this document used only 6 samples and is an integration test — it validates that the end-to-end system functions correctly, not that the model achieves a particular accuracy. The smoke test result of 83.3% (5/6 correct) must not be reported as the model accuracy.")
@@ -346,7 +346,7 @@ def build_testing_report():
 # ═══════════════════════════════════════════════════════════════════════════════
 def build_diagrams_catalogue():
     doc = new_doc()
-    add_chapter_heading(doc, "Voice Deepfake Detector\nProject Diagrams Catalogue")
+    add_chapter_heading(doc, "ScamShield\nProject Diagrams Catalogue")
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     run = p.add_run("B.Tech Final Year Project — Artificial Intelligence and Data Science\n[COLLEGE NAME] | [ACADEMIC YEAR]")
@@ -357,7 +357,7 @@ def build_diagrams_catalogue():
         ("01_system_architecture.png",
          "Diagram 1: System Architecture",
          "Overview",
-         "This diagram presents the complete vertical system architecture of the Voice Deepfake Detector application. Reading from top to bottom, it traces the data flow through all ten stages of the system: from the user's browser interface, through the Flask web application layer, audio validation, duration checking, acoustic feature extraction using librosa and soundfile, construction of the 36-dimensional feature vector, the StandardScaler + SVM pipeline (loaded from detector.pkl, 93.7 KB), prediction and confidence generation, SQLite logging, and finally the JSON response returned to the frontend. The color coding distinguishes the interface layer (teal), Flask processing steps (blue), feature engineering steps (orange), ML inference steps (green), and data persistence steps (gray). This diagram is the primary architectural reference for the system."),
+         "This diagram presents the complete vertical system architecture of the ScamShield application. Reading from top to bottom, it traces the data flow through all ten stages of the system: from the user's browser interface, through the Flask web application layer, audio validation, duration checking, acoustic feature extraction using librosa and soundfile, construction of the 36-dimensional feature vector, the StandardScaler + SVM pipeline (loaded from detector.pkl, 93.7 KB), prediction and confidence generation, SQLite logging, and finally the JSON response returned to the frontend. The color coding distinguishes the interface layer (teal), Flask processing steps (blue), feature engineering steps (orange), ML inference steps (green), and data persistence steps (gray). This diagram is the primary architectural reference for the system."),
 
         ("02_ml_pipeline.png",
          "Diagram 2: Machine Learning Pipeline",

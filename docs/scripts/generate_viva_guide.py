@@ -64,7 +64,7 @@ def _add_footer(doc):
     para.clear()
     para.alignment = WD_ALIGN_PARAGRAPH.RIGHT
 
-    run_title = para.add_run("Voice Deepfake Detector — Viva Prep Guide    |    Page ")
+    run_title = para.add_run("ScamShield — Viva Prep Guide    |    Page ")
     run_title.font.name = BODY_FONT
     run_title.font.size = Pt(8.5)
     run_title.font.color.rgb = GRAY
@@ -362,7 +362,7 @@ def build():
     tp = doc.add_paragraph()
     tp.alignment = WD_ALIGN_PARAGRAPH.CENTER
     tp.paragraph_format.space_after = Pt(6)
-    tr1 = tp.add_run("Voice Deepfake Detector\n")
+    tr1 = tp.add_run("ScamShield\n")
     tr1.font.name = HEAD_FONT; tr1.font.size = Pt(26); tr1.font.bold = True; tr1.font.color.rgb = NAVY
     tr2 = tp.add_run("Project Understanding & Viva Preparation Guide")
     tr2.font.name = HEAD_FONT; tr2.font.size = Pt(16); tr2.font.bold = False; tr2.font.color.rgb = BLUE
@@ -419,11 +419,11 @@ def build():
 
     section_heading(doc, "What is the project?")
     body(doc,
-         "Voice Deepfake Detector is a web application that takes an audio file as input and tells you "
+         "ScamShield is an AI-powered scam defense and voice deepfake detection web application that takes an audio file as input and tells you "
          "whether the voice in it is a genuine human recording or an AI-generated synthetic voice. "
          "The classification is done using a classical machine learning model (SVM) trained on acoustic features "
          "extracted from real and fake audio samples.",
-         bold_kw=["Voice Deepfake Detector", "genuine human recording", "AI-generated synthetic voice", "SVM", "acoustic features"])
+         bold_kw=["ScamShield", "genuine human recording", "AI-generated synthetic voice", "SVM", "acoustic features"])
 
     section_heading(doc, "What goes in, what comes out?")
     body(doc, "Input:   A WAV, MP3, OGG, or FLAC audio file (minimum 0.5 seconds).")
@@ -600,7 +600,7 @@ def build():
          "Here is the system architecture:")
 
     add_figure(doc, f"{FIG}/01_system_architecture.png",
-               "Figure 4.1 — Complete system architecture of the Voice Deepfake Detector", 5.8)
+               "Figure 4.1 — Complete system architecture of ScamShield", 5.8)
 
     section_heading(doc, "What every component does")
 
@@ -1458,7 +1458,7 @@ def build():
 
     section_heading(doc, "1-minute explanation")
     callout(doc, "",
-            '"Our project is a voice deepfake detector. Voice deepfakes are AI-generated audio that sounds like a real person. '
+            '"Our project is ScamShield, an AI scam defense and voice deepfake detection platform. Voice deepfakes are AI-generated audio that sounds like a real person. '
             'We use the DeepVoice dataset — a balanced set of 628 real and 628 fake audio samples. '
             'For each sample, we extract 36 acoustic features using librosa — these include MFCCs, spectral centroid, '
             'spectral bandwidth, spectral rolloff, zero crossing rate, and RMS energy. '

@@ -8,7 +8,7 @@ from ml.link_analysis import analyze_link
 from ml.text_analysis import analyze_text_message
 from ml.data_processing.feature_extraction import extract_features
 
-class VoiceDeepfakeDetectorTests(unittest.TestCase):
+class ScamShieldTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         os.makedirs('uploads', exist_ok=True)
